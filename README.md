@@ -1,2 +1,8 @@
 # UNEMPLOYMENT-SUCKS-
-UNEMPLOYMENT SUCKS — Malaysia &amp; Sarawak Career, HR Compliance &amp; Auto-Apply Agent. Custom Claude Project prompts, Sarawak Labour Ordinance (Cap. 76) guidelines, ATS resume/CV builders, and Kuching job-matching workflows.
+UNEMPLOYMENT SUCKS — Malaysia & Sarawak Career, HR Compliance & Auto-Apply Agent. Custom Claude Project prompts, Sarawak Labour Ordinance (Cap. 76) guidelines, ATS resume/CV builders, and Kuching job-matching workflows.
+
+## Contents
+- `interview-prep-app/` — **Interview PrepPass**: single-file bilingual (EN/BM) interview guide + mini-game for any role/company. See its README.
+- `skills/sarawak-malaysia-career-agent/` — SKILL.md for Claude Code / agensi.io.
+- `PROMPTS/` — project instructions and the interview-accelerator directive.
+- `AGENSI_LISTING.md` — notes for listing on agensi.io.
