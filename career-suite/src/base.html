@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5c400">
+<meta name="description" content="Bilingual (English / Bahasa Melayu) interview preparation guide and mini-game for any job role at any company in Malaysia and Sarawak.">
+<meta property="og:title" content="Interview PrepPass — Universal Interview Guide (EN/BM)">
+<meta property="og:description" content="Flashcards, quiz, cheat sheet, dress code and checklist for your next interview in Malaysia and Sarawak.">
+<!--APP-START-->
+<title>Interview PrepPass</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE everyday: a friendly pocket coach, clear and calm, not corporate
+   IDEA an "Interview Pass" (boarding-pass style ticket) you carry to the interview
+   PICTURE the pass itself: role, company, place, date countdown and a readiness ring that fills as you prepare
+   COLOUR Sarawak flag colours: yellow field, near-black ink, red accent; green/red for dos/don'ts
+   TYPE system UI stack only (zero external dependencies), heavy weight for display
+   LAYOUT laptop: title left + pass right, tabs under; phone: title, pass, share bar, tabs stacked */
+:root{--bg:#fffdf5;--surface:#ffffff;--sunk:#fbf6e3;--ink:#17140f;--muted:#5d564a;--line:#e6dcc0;--yellow:#f5c400;--yellow-soft:#fff3bf;--red:#c8102e;--red-soft:#fde8eb;--green:#13804a;--green-soft:#e3f5ea;--blue:#1d4f91;--blue-soft:#e6eefa;--shadow:0 1px 0 rgba(0,0,0,.04),0 6px 18px -10px rgba(40,30,0,.25)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15130e;--surface:#1f1c15;--sunk:#29251b;--ink:#f6f1e3;--muted:#c2b8a2;--line:#3a3426;--yellow:#f5c400;--yellow-soft:#3a3214;--red:#ff6b81;--red-soft:#3a1a20;--green:#4fd18b;--green-soft:#163223;--blue:#8fb6ff;--blue-soft:#18243a;--shadow:none}}
+:root[data-theme=dark]{--bg:#15130e;--surface:#1f1c15;--sunk:#29251b;--ink:#f6f1e3;--muted:#c2b8a2;--line:#3a3426;--yellow:#f5c400;--yellow-soft:#3a3214;--red:#ff6b81;--red-soft:#3a1a20;--green:#4fd18b;--green-soft:#163223;--blue:#8fb6ff;--blue-soft:#18243a;--shadow:none}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* header */
+.top{position:sticky;top:0;z-index:30;background:var(--ink);color:var(--bg);padding-top:env(safe-area-inset-top,0px)}
+:root[data-theme=dark] .top{background:#000;color:#f6f1e3}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:56px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:-.01em;margin-right:auto;font-size:17px}
+.brand i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--yellow);color:#17140f;font-style:normal;font-size:16px}
+.seg{display:inline-flex;border:1.5px solid currentColor;border-radius:999px;padding:2px;gap:2px}
+.seg button{min-height:40px;min-width:46px;border:0;border-radius:999px;background:transparent;font-weight:700;font-size:14px;padding:0 12px;color:inherit}
+.seg button[aria-pressed=true]{background:var(--yellow);color:#17140f}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);font-weight:650;font-size:15px;text-decoration:none;color:var(--ink);transition:transform .12s,background .12s}
+.btn:hover{background:var(--sunk)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--yellow);border-color:var(--yellow);color:#17140f}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.top .btn{background:transparent;color:inherit;border-color:rgba(255,255,255,.35)}
+.top .btn:hover{background:rgba(255,255,255,.1)}
+/* hero */
+.hero{background:var(--yellow);color:#17140f;padding-block:clamp(22px,4vw,48px) clamp(26px,4vw,52px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.demo{display:inline-flex;align-items:center;gap:6px;background:#17140f;color:#f5c400;font-size:13px;font-weight:700;border-radius:999px;padding:5px 12px;margin-bottom:14px}
+.hero h1{font-size:clamp(30px,4.6vw,50px);line-height:1.06;letter-spacing:-.025em;margin:0 0 12px;font-weight:850}
+.hero h1 span{overflow-wrap:anywhere}
+.hero p.lead{font-size:17px;margin:0 0 18px;max-width:34em}
+.hero .row{display:flex;flex-wrap:wrap;gap:10px}
+.hero .btn{border-color:#17140f;background:transparent;color:#17140f}
+.hero .btn.dark{background:#17140f;color:#f5c400}
+/* the pass */
+.pass{background:#fffdf5;color:#17140f;border-radius:20px;box-shadow:0 18px 40px -18px rgba(60,40,0,.55);display:grid;grid-template-columns:minmax(0,1fr) 132px;position:relative;overflow:hidden}
+.pass .main{padding:18px 20px 18px}
+.pass .stub{border-left:2px dashed #d9cfa8;padding:18px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#fff6cf;text-align:center}
+.pass::before,.pass::after{content:"";position:absolute;right:122px;width:22px;height:22px;border-radius:50%;background:var(--yellow)}
+.pass::before{top:-11px}.pass::after{bottom:-11px}
+.pass .bar{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:#7a6a2b;margin-bottom:10px}
+.pass .bar b{background:#c8102e;color:#fff;border-radius:6px;padding:2px 8px;font-size:12px}
+.pass .k{font-size:13px;color:#7a6a2b;font-weight:600}
+.pass .v{font-size:19px;font-weight:800;line-height:1.2;overflow-wrap:anywhere;margin-bottom:10px}
+.pass .v.big{font-size:clamp(20px,2.4vw,26px)}
+.pass .grid2{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
+.ring{width:96px;height:96px}
+.ring circle{fill:none;stroke-width:10}
+.ring .trk{stroke:#eadfb0}
+.ring .val{stroke:#13804a;stroke-linecap:round;transition:stroke-dashoffset .6s ease}
+.ring text{font-weight:850;font-size:22px;fill:#17140f}
+.stub small{font-size:13px;font-weight:700;color:#5d564a;line-height:1.25}
+.days{font-size:13px;font-weight:700;background:#17140f;color:#f5c400;border-radius:8px;padding:3px 8px;white-space:nowrap}
+/* share bar */
+.share{background:var(--sunk);border-bottom:1px solid var(--line)}
+.share .wrap{display:flex;flex-wrap:wrap;gap:8px;padding-block:12px;align-items:center}
+.share .lbl{font-weight:700;font-size:14px;margin-right:4px;color:var(--muted)}
+.share .btn{font-size:14px;padding:0 12px}
+.wa{color:#0b7a3e!important}
+/* tabs */
+.tabs{position:sticky;top:calc(56px + env(safe-area-inset-top,0px));z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:8px}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;min-height:44px;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:0 16px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--yellow);color:#17140f;font-size:12px}
+main section{padding-block:clamp(22px,3.5vw,40px) 40px}
+.h2{font-size:clamp(24px,3vw,34px);line-height:1.1;letter-spacing:-.02em;margin:0 0 6px;font-weight:850}
+.sub{color:var(--muted);margin:0 0 20px;max-width:46em}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 8px;font-size:18px;line-height:1.25;display:flex;gap:8px;align-items:flex-start}
+.card ul{margin:0;padding-left:20px}
+.card li{margin:3px 0}
+.note{display:flex;gap:10px;align-items:flex-start;background:var(--blue-soft);border:1px solid color-mix(in srgb,var(--blue) 30%,transparent);border-radius:14px;padding:12px 14px;margin:0 0 16px;font-size:15px}
+.note.warn{background:var(--yellow-soft);border-color:color-mix(in srgb,var(--yellow) 60%,transparent)}
+textarea{width:100%;min-height:84px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);font-size:16px;resize:vertical;margin-top:10px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;background:var(--sunk);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600;font-size:14px}
+.fact{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:baseline;margin:6px 0}
+.fact b{font-size:22px;white-space:nowrap}
+.src{font-size:13px;color:var(--muted)}
+/* flashcards */
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.toolbar .chip{white-space:nowrap;flex:0 0 auto}
+@media (max-width:640px){.toolbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:calc(-1*max(4vw,16px));margin-right:calc(-1*max(4vw,16px));padding-inline:max(4vw,16px)}.toolbar::-webkit-scrollbar{display:none}}
+.chip{min-height:44px;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:0 14px;font-weight:650;font-size:14px}
+.chip[aria-pressed=true]{background:var(--yellow);border-color:var(--yellow);color:#17140f}
+.qa{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:start}
+.flip{perspective:1400px}
+.flip-in{position:relative;width:100%;min-height:300px;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;padding:22px;display:flex;flex-direction:column;overflow:auto}
+.front{background:var(--ink);color:var(--bg);justify-content:space-between}
+.back{background:var(--surface);border:2px solid var(--ink);transform:rotateY(180deg)}
+.front .tag,.back .tag{align-self:flex-start;font-size:13px;font-weight:800;border-radius:8px;padding:3px 10px;background:var(--yellow);color:#17140f}
+.tag.role{background:#8fd3ff}
+.front .q{font-size:clamp(22px,2.8vw,30px);font-weight:800;line-height:1.2;letter-spacing:-.015em;margin:18px 0}
+.front .hint{font-size:14px;opacity:.75}
+.back h4{margin:12px 0 4px;font-size:14px;color:var(--muted)}
+.back .look{background:var(--green-soft);border-radius:12px;padding:10px 12px;font-size:15px}
+.back .ans{background:var(--sunk);border-radius:12px;padding:10px 12px;font-size:15px;font-style:italic}
+.navrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:12px}
+.count{font-weight:700;color:var(--muted);font-size:15px}
+.meter{height:10px;border-radius:99px;background:var(--sunk);overflow:hidden;border:1px solid var(--line)}
+.meter i{display:block;height:100%;background:var(--green);width:0;transition:width .4s}
+/* quiz */
+.quiz .opt{display:block;width:100%;text-align:left;min-height:48px;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 14px;margin:8px 0;font-size:15px;font-weight:550}
+.quiz .opt:hover{border-color:var(--ink)}
+.quiz .opt.ok{background:var(--green-soft);border-color:var(--green)}
+.quiz .opt.no{background:var(--red-soft);border-color:var(--red)}
+.quiz .why{font-size:15px;border-left:4px solid var(--green);padding:6px 10px;margin:8px 0;background:var(--sunk);border-radius:0 8px 8px 0}
+.score{font-size:44px;font-weight:850;letter-spacing:-.02em;line-height:1}
+/* mind map */
+.mm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"a b c" "d x e" "f g h";gap:12px;position:relative;margin-bottom:26px}
+.mm .core{grid-area:x;background:var(--ink);color:var(--bg);border-radius:50%;aspect-ratio:1;max-width:220px;width:100%;justify-self:center;align-self:center;display:grid;place-items:center;text-align:center;padding:16px;font-weight:850;font-size:clamp(17px,2vw,22px);line-height:1.15;box-shadow:0 0 0 10px var(--yellow)}
+.mm .node{border-radius:16px;padding:12px 14px;border:2px solid;background:var(--surface);position:relative}
+.mm .node b{display:block;font-size:16px;margin-bottom:4px}
+.mm .node ul{margin:0;padding-left:18px;font-size:14px}
+.n1{grid-area:a;border-color:#f5c400!important}.n2{grid-area:b;border-color:#1d4f91!important}.n3{grid-area:c;border-color:#13804a!important}.n4{grid-area:d;border-color:#c8102e!important}.n5{grid-area:e;border-color:#7b4bb7!important}.n6{grid-area:g;border-color:#e07a00!important}
+.mm .spare{grid-area:f}.mm .spare2{grid-area:h}
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:26px}
+.do,.dont{border-radius:16px;padding:16px 18px}
+.do{background:var(--green-soft);border:2px solid var(--green)}
+.dont{background:var(--red-soft);border:2px solid var(--red)}
+.do h3,.dont h3{margin:0 0 8px;font-size:19px}
+.do h3{color:var(--green)}.dont h3{color:var(--red)}
+.do ul,.dont ul{list-style:none;margin:0;padding:0}
+.do li,.dont li{padding:7px 0 7px 30px;position:relative;border-top:1px dashed color-mix(in srgb,currentColor 18%,transparent)}
+.do li:first-child,.dont li:first-child{border-top:0}
+.do li::before{content:"✓";position:absolute;left:4px;font-weight:900;color:var(--green)}
+.dont li::before{content:"✕";position:absolute;left:4px;font-weight:900;color:var(--red)}
+.h3{font-size:22px;margin:4px 0 12px;letter-spacing:-.01em}
+.dress{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fig{display:flex;align-items:center;justify-content:center;font-size:44px;gap:6px;background:var(--sunk);border-radius:12px;padding:10px;margin-bottom:10px}
+.pill{display:inline-block;font-size:13px;font-weight:800;border-radius:8px;padding:2px 8px;margin-right:6px}
+.pill.g{background:var(--green-soft);color:var(--green)}.pill.r{background:var(--red-soft);color:var(--red)}
+/* checklist */
+.phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.phase h3{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.phase h3 small{font-size:13px;color:var(--muted);white-space:nowrap}
+.chk{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;min-height:48px;padding:10px 8px;border:0;border-top:1px solid var(--line);background:transparent;font-size:15px}
+.chk:first-of-type{border-top:0}
+.box{flex:0 0 26px;height:26px;border-radius:8px;border:2px solid var(--ink);display:grid;place-items:center;font-weight:900;font-size:15px;margin-top:1px}
+.chk[aria-checked=true] .box{background:var(--green);border-color:var(--green);color:#fff}
+.chk[aria-checked=true] span:last-child{color:var(--muted);text-decoration:line-through}
+.overall{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.overall .meter{flex:1 1 240px;height:14px}
+footer{background:var(--ink);color:var(--bg);padding-block:26px calc(26px + env(safe-area-inset-bottom,0px));font-size:14px}
+:root[data-theme=dark] footer{background:#000;color:#f6f1e3}
+footer p{margin:6px 0;max-width:60em}
+footer a{color:#f5c400}
+/* modal */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(15,12,5,.55);display:grid;place-items:center;padding:16px}
+.sheet{background:var(--surface);color:var(--ink);border-radius:20px;max-width:560px;width:100%;max-height:calc(100svh - 32px);overflow:auto;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+.sheet h2{margin:0 0 4px;font-size:24px;letter-spacing:-.01em}
+.field{display:block;margin:12px 0}
+.field span{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+.field input,.field select{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);font-size:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:650;z-index:60;max-width:calc(100vw - 32px);text-align:center}
+#printSheet{display:none}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.qa{grid-template-columns:1fr}}
+@media (max-width:640px){
+ .mm{grid-template-columns:1fr;grid-template-areas:"x" "a" "b" "c" "d" "e" "g"}.mm .spare,.mm .spare2{display:none}.mm .core{max-width:180px}
+ .dd,.dress,.two{grid-template-columns:1fr}
+ .pass{grid-template-columns:minmax(0,1fr) 112px}.pass::before,.pass::after{right:102px}
+ .pass .main{padding:16px}.ring{width:80px;height:80px}
+ .brand span{display:none}
+ .top .btn .t{display:none}
+ 
+}
+@media (max-width:380px){.pass{grid-template-columns:1fr}.pass .stub{border-left:0;border-top:2px dashed #d9cfa8;flex-direction:row;justify-content:space-around}.pass::before,.pass::after{display:none}}
+@media print{
+ body{background:#fff;color:#000;font-size:12px}
+ .top,.hero,.share,.tabs,main,footer,.modal,.toast{display:none!important}
+ #printSheet{display:block;padding:0 8mm}
+ #printSheet h1{font-size:20px;margin:0 0 2px}
+ #printSheet h2{font-size:15px;margin:12px 0 4px;border-bottom:2px solid #000}
+ #printSheet .cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ #printSheet li{margin:2px 0}
+ #printSheet .qq{break-inside:avoid;margin:4px 0}
+ @page{margin:12mm}
+}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="brand"><i aria-hidden="true">✓</i><span>Interview PrepPass</span></div>
+  <div class="seg" role="group" aria-label="Language / Bahasa">
+   <button type="button" id="lang-en" aria-pressed="true">EN</button>
+   <button type="button" id="lang-ms" aria-pressed="false">BM</button>
+  </div>
+  <button type="button" class="btn" id="openSetup" aria-haspopup="dialog">⚙️ <span class="t" data-t="setup">Set up</span></button>
+ </div>
+</header>
+
+<div class="hero">
+ <div class="wrap">
+  <div>
+   <div class="demo" id="demoBadge" hidden>★ <span data-t="demo">Demo data: fictional company. Tap “Set up” to use your own.</span></div>
+   <h1 id="heroTitle">Get ready for your interview</h1>
+   <p class="lead" data-t="lead">Everything you need in one place: company research, practice questions, a cheat sheet and a checklist. Takes about 15 minutes a day.</p>
+   <div class="row">
+    <button type="button" class="btn dark" data-go="qa" data-t="startPractice">Start practising</button>
+    <button type="button" class="btn" id="openSetup2" data-t="changeRole">Change job / company</button>
+   </div>
+  </div>
+  <div class="pass" aria-label="Interview pass">
+   <div class="main">
+    <div class="bar"><span data-t="passTitle">INTERVIEW PASS</span><b id="pMode">ONLINE</b></div>
+    <div class="k" data-t="fRole">Job role</div>
+    <div class="v big" id="pRole">—</div>
+    <div class="k" data-t="fCompany">Company</div>
+    <div class="v" id="pCompany">—</div>
+    <div class="grid2">
+     <div><div class="k" data-t="fLocation">Location</div><div class="v" id="pLoc">—</div></div>
+     <div><div class="k" data-t="fDate">Interview date</div><div class="v" id="pDate">—</div></div>
+    </div>
+   </div>
+   <div class="stub">
+    <svg class="ring" viewBox="0 0 100 100" role="img" aria-labelledby="ringLbl"><circle class="trk" cx="50" cy="50" r="42"/><circle class="val" id="ringVal" cx="50" cy="50" r="42" transform="rotate(-90 50 50)" stroke-dasharray="263.9" stroke-dashoffset="263.9"/><text id="ringTxt" x="50" y="58" text-anchor="middle">0%</text></svg>
+    <small id="ringLbl" data-t="ready">ready</small>
+    <span class="days" id="pDays">—</span>
+   </div>
+  </div>
+ </div>
+</div>
+
+<div class="share" aria-label="Share">
+ <div class="wrap">
+  <span class="lbl" data-t="shareLbl">Share / save:</span>
+  <a class="btn wa" id="shWa" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
+  <a class="btn" id="shTg" href="#" target="_blank" rel="noopener">✈️ Telegram</a>
+  <a class="btn" id="shMail" href="#">✉️ Email</a>
+  <button type="button" class="btn" id="shCopy">🔗 <span data-t="copyLink">Copy link</span></button>
+  <button type="button" class="btn" id="shText">📋 <span data-t="copyText">Copy summary</span></button>
+  <button type="button" class="btn" id="shNative" hidden>📤 <span data-t="shareMore">More…</span></button>
+  <button type="button" class="btn" id="shPrint">🖨️ <span data-t="print">Print cheat sheet / PDF</span></button>
+ </div>
+</div>
+
+<nav class="tabs" aria-label="Modules">
+ <div class="wrap" role="tablist">
+  <button type="button" class="tab" role="tab" id="t-company" aria-controls="m-company" aria-selected="true"><span class="n">1</span><span data-t="tab1">Company intel</span></button>
+  <button type="button" class="tab" role="tab" id="t-qa" aria-controls="m-qa" aria-selected="false"><span class="n">2</span><span data-t="tab2">Q&amp;A practice</span></button>
+  <button type="button" class="tab" role="tab" id="t-cheat" aria-controls="m-cheat" aria-selected="false"><span class="n">3</span><span data-t="tab3">Cheat sheet</span></button>
+  <button type="button" class="tab" role="tab" id="t-checklist" aria-controls="m-checklist" aria-selected="false"><span class="n">4</span><span data-t="tab4">Checklist</span></button>
+ </div>
+</nav>
+
+<main>
+ <section id="m-company" role="tabpanel" aria-labelledby="t-company"><div class="wrap" id="companyBody"></div></section>
+ <section id="m-qa" role="tabpanel" aria-labelledby="t-qa" hidden><div class="wrap" id="qaBody"></div></section>
+ <section id="m-cheat" role="tabpanel" aria-labelledby="t-cheat" hidden><div class="wrap" id="cheatBody"></div></section>
+ <section id="m-checklist" role="tabpanel" aria-labelledby="t-checklist" hidden><div class="wrap" id="checkBody"></div></section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <p><b>Interview PrepPass</b> · <span data-t="foot1">Reusable template: works for any job role, any company, anywhere in Malaysia and Sarawak.</span></p>
+  <p data-t="foot2">General guidance only, not legal advice. Facts about pay and law are linked to their official source; always check the latest version. Company notes and reviews are what you research yourself: this guide never makes them up.</p>
+  <p data-t="foot3">Your answers, notes and ticks are saved only on this device (browser storage). Nothing is sent anywhere.</p>
+ </div>
+</footer>
+
+<div class="modal" id="setup" role="dialog" aria-modal="true" aria-labelledby="setupTitle" hidden>
+ <form class="sheet" id="setupForm">
+  <h2 id="setupTitle" data-t="setupTitle">Set up your interview</h2>
+  <p class="sub" style="margin:0 0 6px" data-t="setupSub">Type your own job and company. Everything in the guide updates instantly.</p>
+  <label class="field"><span data-t="fPreset">Question set (closest job type)</span><select id="fPreset"></select></label>
+  <label class="field"><span data-t="fRole">Job role</span><input id="fRole" maxlength="80" autocomplete="organization-title" required></label>
+  <label class="field"><span data-t="fCompany">Company</span><input id="fCompany" maxlength="80" autocomplete="organization" required></label>
+  <div class="two">
+   <label class="field"><span data-t="fLocation">Location</span><input id="fLoc" maxlength="60"></label>
+   <label class="field"><span data-t="fDate">Interview date</span><input id="fDate" type="date"></label>
+  </div>
+  <label class="field"><span data-t="fMode">Interview type</span><select id="fMode"><option value="online"></option><option value="inperson"></option></select></label>
+  <div class="row" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">
+   <button type="submit" class="btn primary" data-t="save">Save &amp; update guide</button>
+   <button type="button" class="btn" id="loadDemo" data-t="loadDemo">Load demo</button>
+   <button type="button" class="btn" id="closeSetup" data-t="cancel">Cancel</button>
+  </div>
+ </form>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div id="printSheet"></div>
+
+<script>
+{
+/* ---------- safe storage ---------- */
+const NS='preppass.v1.';
+const store={get(k,d){try{const v=localStorage.getItem(NS+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(NS+k,JSON.stringify(v))}catch(e){}}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- UI strings ---------- */
+const T={
+en:{setup:'Set up',demo:'Demo data: fictional company. Tap “Set up” to use your own.',lead:'Everything you need in one place: company research, practice questions, a cheat sheet and a checklist. Takes about 15 minutes a day.',startPractice:'Start practising',changeRole:'Change job / company',passTitle:'INTERVIEW PASS',fRole:'Job role',fCompany:'Company',fLocation:'Location',fDate:'Interview date',fMode:'Interview type',fPreset:'Question set (closest job type)',ready:'ready',shareLbl:'Share / save:',copyLink:'Copy link',copyText:'Copy summary',shareMore:'More…',print:'Print cheat sheet / PDF',tab1:'Company intel',tab2:'Q&A practice',tab3:'Cheat sheet',tab4:'Checklist',foot1:'Reusable template: works for any job role, any company, anywhere in Malaysia and Sarawak.',foot2:'General guidance only, not legal advice. Facts about pay and law are linked to their official source; always check the latest version. Company notes and reviews are what you research yourself: this guide never makes them up.',foot3:'Your answers, notes and ticks are saved only on this device (browser storage). Nothing is sent anywhere.',setupTitle:'Set up your interview',setupSub:'Type your own job and company. Everything in the guide updates instantly.',save:'Save & update guide',loadDemo:'Load demo',cancel:'Cancel',online:'Online (video call)',inperson:'In person',ONLINE:'ONLINE',INPERSON:'IN PERSON',heroT:'Get ready for <span>{role}</span> at <span>{company}</span>',daysLeft:n=>n>1?n+' days to go':n===1?'Tomorrow!':n===0?'Today!':'Done',noDate:'Set a date',copied:'Copied!',copyFail:'Could not copy. Long-press the address bar to copy instead.',saved:'Guide updated ✓',printHint:'Opening print… choose “Save as PDF” to keep a copy.',
+shareMsg:'My interview prep for {role} at {company} ({location}) — practise questions, cheat sheet & checklist:',
+c_h:'Company & workplace intelligence',c_sub:'Your research board for {company}. Use the prompts, open the quick links, and write what you find. Notes save automatically on this device.',
+c_note:'This guide never makes up company facts or employee reviews. Where information is limited (common for smaller Sarawak companies), say so in your notes and use the industry benchmarks below.',
+links:'Quick research links',notesPh:'Your notes…',
+pay_h:'Pay & benefits: official benchmarks',pay_mw:'National minimum wage per month (Minimum Wages Order 2024, applies in Sarawak too)',pay_epf:'Employer EPF (KWSP) share if you earn RM5,000 or less (12% above that). You pay 11%.',pay_more:'Employers also register you for SOCSO (PERKESO) and EIS. For the salary range of {role} in {location}, compare 5–10 real job ads on JobStreet, Hiredly and MYFutureJobs, and write the range below.',pay_src:'Sources:',
+law_h:'Which labour law protects you?',law_b:'In Sarawak, your basic rights (working hours, rest days, leave, notice) come from the <b>Labour Ordinance (Sarawak) Cap. 76</b>, not the Employment Act 1955 (Peninsular Malaysia). EPF, SOCSO, EIS and income tax rules are national and apply everywhere.',
+rev_h:'Employee reviews: how to read them fairly',rev:['Read at least 5–10 reviews from the last 2 years.','Look for patterns, not one angry post.','Note both good and bad points.','Small companies may have few or no reviews: that is normal, not a red flag.','Ask current or ex-staff on LinkedIn politely if you can.'],
+ask_h:'Smart questions to confirm at the interview',ask:['What does a normal working week look like? (hours, overtime, weekends)','Which benefits come with the role? (medical, leave, allowances)','How will my performance be measured?','What training or growth paths are there?'],
+q_h:'Q&A flashcards & practice quiz',q_sub:'Tap a card to flip it. Read “What HR looks for”, then say your own answer out loud. Mark each card so you know what to practise again.',
+all:'All',hrQ:'HR screening',roleQ:'Role-specific',shuffle:'Shuffle',tapFlip:'Tap card to see the answer guide',look:'What HR looks for',sample:'Sample answer (make it yours)',prev:'Back',next:'Next',got:'I got this ✓',again:'Practise again',known:'cards you know',
+star_h:'Use STAR for “tell me about a time…” questions',star:[['S','Situation','Where and when? Keep it short.'],['T','Task','What was your job or goal?'],['A','Action','What did YOU do? Spend most time here.'],['R','Result','What happened? Use numbers if you can.']],
+quiz_h:'Practice quiz',quiz_sub:'10 quick situations. Pick the best answer.',qOf:(a,b)=>'Question '+a+' of '+b,qNext:'Next question',qDone:'Your score',qBest:'Best score',qRetry:'Try again',qStart:'Start quiz',
+ch_h:'Visual cheat sheet',ch_sub:'Your one-page summary of how to look, act and answer. Tap “Print cheat sheet / PDF” above to save it.',core:'Interview day',
+on_h:'Online interview etiquette',ip_h:'In-person interview etiquette',dd_do:'DO',dd_dont:"DON'T",dress_h:'Dress code guide',formal:'Corporate formal',formalWho:'Banks, GLCs, government, law, oil & gas, most first interviews',casual:'Smart casual',casualWho:'Tech, start-ups, creative, retail head office (only if they say so)',wear:'Wear',avoid:'Avoid',local_h:'Local tips (Malaysia & Sarawak)',
+k_h:'Readiness checklist',k_sub:'Tap each item when it is done. Your progress fills the ring on your Interview Pass.',reset:'Reset checklist',overall:'Overall readiness',
+pr_title:'Interview cheat sheet',pr_q:'Top questions to practise'},
+ms:{setup:'Tetapan',demo:'Data demo: syarikat rekaan. Tekan “Tetapan” untuk guna maklumat anda.',lead:'Semua yang anda perlukan di satu tempat: kajian syarikat, soalan latihan, nota ringkas dan senarai semak. Cuma kira-kira 15 minit sehari.',startPractice:'Mula berlatih',changeRole:'Tukar jawatan / syarikat',passTitle:'PAS TEMUDUGA',fRole:'Jawatan',fCompany:'Syarikat',fLocation:'Lokasi',fDate:'Tarikh temuduga',fMode:'Jenis temuduga',fPreset:'Set soalan (jenis kerja paling hampir)',ready:'bersedia',shareLbl:'Kongsi / simpan:',copyLink:'Salin pautan',copyText:'Salin ringkasan',shareMore:'Lagi…',print:'Cetak nota ringkas / PDF',tab1:'Info syarikat',tab2:'Latihan soal jawab',tab3:'Nota ringkas',tab4:'Senarai semak',foot1:'Templat boleh guna semula: sesuai untuk apa-apa jawatan dan syarikat di seluruh Malaysia dan Sarawak.',foot2:'Panduan umum sahaja, bukan nasihat undang-undang. Fakta gaji dan undang-undang dipautkan kepada sumber rasmi; sentiasa semak versi terkini. Nota dan ulasan syarikat ialah hasil kajian anda sendiri: panduan ini tidak sesekali mereka-rekanya.',foot3:'Jawapan, nota dan tanda anda disimpan dalam peranti ini sahaja (storan pelayar). Tiada apa-apa dihantar ke mana-mana.',setupTitle:'Tetapkan temuduga anda',setupSub:'Taip jawatan dan syarikat anda. Seluruh panduan dikemas kini serta-merta.',save:'Simpan & kemas kini',loadDemo:'Guna demo',cancel:'Batal',online:'Dalam talian (panggilan video)',inperson:'Bersemuka',ONLINE:'DALAM TALIAN',INPERSON:'BERSEMUKA',heroT:'Bersedia untuk jawatan <span>{role}</span> di <span>{company}</span>',daysLeft:n=>n>1?'Lagi '+n+' hari':n===1?'Esok!':n===0?'Hari ini!':'Selesai',noDate:'Tetapkan tarikh',copied:'Disalin!',copyFail:'Tidak dapat menyalin. Tekan lama bar alamat untuk salin.',saved:'Panduan dikemas kini ✓',printHint:'Membuka cetakan… pilih “Save as PDF” untuk simpan salinan.',
+shareMsg:'Persediaan temuduga saya untuk {role} di {company} ({location}) — soalan latihan, nota ringkas & senarai semak:',
+c_h:'Maklumat syarikat & tempat kerja',c_sub:'Papan kajian anda untuk {company}. Guna soalan panduan, buka pautan pantas, dan tulis apa yang anda jumpa. Nota disimpan automatik dalam peranti ini.',
+c_note:'Panduan ini tidak sesekali mereka-reka fakta syarikat atau ulasan pekerja. Jika maklumat terhad (biasa bagi syarikat kecil di Sarawak), nyatakan dalam nota anda dan guna penanda aras industri di bawah.',
+links:'Pautan kajian pantas',notesPh:'Nota anda…',
+pay_h:'Gaji & faedah: penanda aras rasmi',pay_mw:'Gaji minimum negara sebulan (Perintah Gaji Minimum 2024, terpakai juga di Sarawak)',pay_epf:'Caruman KWSP majikan jika gaji anda RM5,000 ke bawah (12% jika lebih). Anda bayar 11%.',pay_more:'Majikan juga mendaftarkan anda untuk PERKESO (SOCSO) dan SIP (EIS). Untuk julat gaji {role} di {location}, bandingkan 5–10 iklan kerja sebenar di JobStreet, Hiredly dan MYFutureJobs, dan tulis julatnya di bawah.',pay_src:'Sumber:',
+law_h:'Undang-undang buruh mana yang melindungi anda?',law_b:'Di Sarawak, hak asas anda (waktu kerja, hari rehat, cuti, notis) datang daripada <b>Ordinan Buruh (Sarawak) Bab 76</b>, bukan Akta Kerja 1955 (Semenanjung Malaysia). Peraturan KWSP, PERKESO, SIP dan cukai pendapatan adalah peringkat kebangsaan dan terpakai di mana-mana.',
+rev_h:'Ulasan pekerja: cara membacanya dengan adil',rev:['Baca sekurang-kurangnya 5–10 ulasan dalam 2 tahun terakhir.','Cari corak, bukan satu ulasan marah.','Catat perkara baik dan buruk.','Syarikat kecil mungkin ada sedikit atau tiada ulasan: itu biasa, bukan tanda bahaya.','Tanya staf semasa atau bekas staf di LinkedIn dengan sopan jika boleh.'],
+ask_h:'Soalan bijak untuk disahkan semasa temuduga',ask:['Bagaimana minggu kerja biasa? (waktu, kerja lebih masa, hujung minggu)','Apakah faedah yang disediakan? (perubatan, cuti, elaun)','Bagaimana prestasi saya akan dinilai?','Apakah latihan atau laluan kerjaya yang ada?'],
+q_h:'Kad imbas soal jawab & kuiz latihan',q_sub:'Tekan kad untuk terbalikkan. Baca “Apa yang HR cari”, kemudian sebut jawapan anda sendiri dengan kuat. Tandakan setiap kad supaya anda tahu apa yang perlu diulang.',
+all:'Semua',hrQ:'Saringan HR',roleQ:'Khusus jawatan',shuffle:'Kocok',tapFlip:'Tekan kad untuk lihat panduan jawapan',look:'Apa yang HR cari',sample:'Contoh jawapan (ubah ikut diri anda)',prev:'Balik',next:'Seterusnya',got:'Saya sudah faham ✓',again:'Ulang lagi',known:'kad yang anda kuasai',
+star_h:'Guna STAR untuk soalan “ceritakan satu situasi…”',star:[['S','Situasi','Di mana dan bila? Ringkaskan.'],['T','Tugas','Apa tugas atau matlamat anda?'],['A','Aksi','Apa yang ANDA lakukan? Fokus di sini.'],['R','Result / Hasil','Apa kesudahannya? Guna angka jika boleh.']],
+quiz_h:'Kuiz latihan',quiz_sub:'10 situasi ringkas. Pilih jawapan terbaik.',qOf:(a,b)=>'Soalan '+a+' daripada '+b,qNext:'Soalan seterusnya',qDone:'Markah anda',qBest:'Markah terbaik',qRetry:'Cuba lagi',qStart:'Mula kuiz',
+ch_h:'Nota ringkas bergrafik',ch_sub:'Ringkasan satu muka tentang cara berpakaian, bersikap dan menjawab. Tekan “Cetak nota ringkas / PDF” di atas untuk simpan.',core:'Hari temuduga',
+on_h:'Etika temuduga dalam talian',ip_h:'Etika temuduga bersemuka',dd_do:'BUAT',dd_dont:'JANGAN',dress_h:'Panduan pakaian',formal:'Formal korporat',formalWho:'Bank, GLC, kerajaan, guaman, minyak & gas, kebanyakan temuduga pertama',casual:'Kasual kemas',casualWho:'Teknologi, syarikat baharu, kreatif, pejabat runcit (hanya jika mereka nyatakan)',wear:'Pakai',avoid:'Elakkan',local_h:'Tip tempatan (Malaysia & Sarawak)',
+k_h:'Senarai semak kesediaan',k_sub:'Tekan setiap perkara apabila selesai. Kemajuan anda mengisi bulatan pada Pas Temuduga.',reset:'Set semula senarai',overall:'Kesediaan keseluruhan',
+pr_title:'Nota ringkas temuduga',pr_q:'Soalan utama untuk dilatih'}
+};
+
+/* ---------- content ---------- */
+const PRESETS={
+comms:{en:'Communication Executive',ms:'Eksekutif Komunikasi'},
+admin:{en:'Administrative Officer',ms:'Pegawai Tadbir'},
+software:{en:'Software Engineer',ms:'Jurutera Perisian'},
+cs:{en:'Customer Service Executive',ms:'Eksekutif Khidmat Pelanggan'},
+accounts:{en:'Accounts Assistant',ms:'Pembantu Akaun'},
+sales:{en:'Sales Executive',ms:'Eksekutif Jualan'},
+hr:{en:'HR Executive',ms:'Eksekutif Sumber Manusia'},
+custom:{en:'Other job (general questions)',ms:'Jawatan lain (soalan umum)'}
+};
+const Q=(en,ms)=>({en,ms});
+const HRQ=[
+{q:Q('Tell me about yourself.','Ceritakan tentang diri anda.'),l:Q('A 60–90 second story: who you are now, what you have done that fits {role}, and why you want this job. Not your whole life story.','Cerita 60–90 saat: siapa anda sekarang, pengalaman yang sesuai dengan {role}, dan kenapa anda mahu kerja ini. Bukan kisah hidup penuh.'),a:Q('“I’m a [field] graduate with [X years] of experience in [area]. In my last role I [one result with a number]. I’m applying for {role} at {company} because [one real reason]. I’d love to bring my [skill] to your team in {location}.”','“Saya graduan [bidang] dengan [X tahun] pengalaman dalam [bidang]. Di tempat kerja terakhir, saya [satu hasil dengan angka]. Saya memohon jawatan {role} di {company} kerana [satu sebab sebenar]. Saya ingin membawa kemahiran [kemahiran] kepada pasukan anda di {location}.”')},
+{q:Q('Why do you want to work at {company}?','Kenapa anda mahu bekerja di {company}?'),l:Q('Proof that you did your homework. Name one specific thing: a product, project, value or recent news. “Big company” is not enough.','Bukti anda membuat kajian. Sebut satu perkara khusus: produk, projek, nilai atau berita terkini. “Syarikat besar” tidak cukup.'),a:Q('“I read that {company} [specific project / value]. That matters to me because [reason]. As {role}, I can help by [what you will contribute].”','“Saya baca bahawa {company} [projek / nilai khusus]. Ia penting bagi saya kerana [sebab]. Sebagai {role}, saya boleh membantu dengan [sumbangan anda].”')},
+{q:Q('What are your strengths?','Apakah kekuatan anda?'),l:Q('2–3 strengths that match the job ad, each with a short real example. Examples beat adjectives.','2–3 kekuatan yang sepadan dengan iklan kerja, setiap satu dengan contoh sebenar. Contoh lebih kuat daripada kata sifat.'),a:Q('“I’m organised: I managed [task] for [number] people without missing a deadline. I also communicate clearly in English and BM, which helped me [result].”','“Saya teratur: saya menguruskan [tugas] untuk [bilangan] orang tanpa terlepas tarikh akhir. Saya juga berkomunikasi dengan jelas dalam BM dan Inggeris, yang membantu saya [hasil].”')},
+{q:Q('What is your biggest weakness?','Apakah kelemahan terbesar anda?'),l:Q('A real weakness that will not stop you doing this job, plus what you are doing to improve it. Avoid “I’m a perfectionist”.','Kelemahan sebenar yang tidak menghalang anda membuat kerja ini, serta usaha anda untuk memperbaikinya. Elak “Saya terlalu sempurna”.'),a:Q('“I used to be nervous speaking in front of groups. I joined [club / course] and now present at [meeting] every month. I’m still improving, but I’m much more confident.”','“Dulu saya gementar bercakap di hadapan orang ramai. Saya menyertai [kelab / kursus] dan kini membentang di [mesyuarat] setiap bulan. Saya masih belajar, tetapi jauh lebih yakin.”')},
+{q:Q('Tell me about a time you handled a difficult situation.','Ceritakan satu situasi sukar yang pernah anda tangani.'),l:Q('Use STAR: Situation, Task, Action, Result. Spend most of the time on what YOU did, and finish with a clear result.','Guna STAR: Situasi, Tugas, Aksi, Hasil. Fokus pada apa yang ANDA lakukan, dan akhiri dengan hasil yang jelas.'),a:Q('“(S) During [event], our supplier cancelled 2 days before. (T) I had to find a replacement. (A) I called 5 vendors, compared quotes and got approval the same day. (R) The event ran on time and we saved 10%.”','“(S) Semasa [acara], pembekal kami batal 2 hari sebelum. (T) Saya perlu cari pengganti. (A) Saya hubungi 5 vendor, banding sebut harga dan dapat kelulusan hari itu juga. (R) Acara berjalan tepat masa dan kami jimat 10%.”')},
+{q:Q('Why are you leaving (or why did you leave) your last job?','Kenapa anda meninggalkan kerja terakhir anda?'),l:Q('Stay positive. Never complain about your old boss or company. Talk about growth, not escape.','Kekal positif. Jangan merungut tentang bos atau syarikat lama. Cakap tentang perkembangan diri, bukan melarikan diri.'),a:Q('“I learned a lot at [company], especially [skill]. Now I want a role where I can grow in [area], and {role} at {company} fits that well.”','“Saya belajar banyak di [syarikat], terutama [kemahiran]. Kini saya mahu peranan untuk berkembang dalam [bidang], dan {role} di {company} sangat sesuai.”')},
+{q:Q('Where do you see yourself in 5 years?','Di mana anda melihat diri anda dalam 5 tahun?'),l:Q('That you plan to stay and grow. Link your goals to the company’s path, not to leaving.','Bahawa anda mahu kekal dan berkembang. Kaitkan matlamat anda dengan hala tuju syarikat, bukan untuk keluar.'),a:Q('“I see myself as a strong, trusted {role}, maybe leading small projects or guiding new staff, and growing with {company}.”','“Saya melihat diri saya sebagai {role} yang mahir dan dipercayai, mungkin mengetuai projek kecil atau membimbing staf baharu, dan berkembang bersama {company}.”')},
+{q:Q('What is your expected salary?','Berapakah gaji yang anda jangkakan?'),l:Q('A researched range, not a random number. Malaysian HR often asks for both your “expected” and “last drawn” salary. Know your lowest acceptable figure before you go in.','Julat yang dikaji, bukan nombor rawak. HR di Malaysia selalu tanya gaji “dijangka” dan “gaji terakhir”. Tahu angka paling rendah yang anda boleh terima sebelum masuk.'),a:Q('“Based on my research for {role} roles in {location} and my experience, I’m looking at RM[X] to RM[Y]. I’m open to discussing the full package, including benefits.”','“Berdasarkan kajian saya untuk jawatan {role} di {location} dan pengalaman saya, saya menjangkakan RM[X] hingga RM[Y]. Saya terbuka untuk berbincang tentang pakej penuh, termasuk faedah.”')},
+{q:Q('When can you start?','Bilakah anda boleh mula bekerja?'),l:Q('Honesty about your notice period. Check what your current contract says before the interview.','Jujur tentang tempoh notis anda. Semak kontrak semasa anda sebelum temuduga.'),a:Q('“My notice period is [X weeks / months], so I can start on [date]. If needed, I can ask my current employer about an earlier release.”','“Tempoh notis saya [X minggu / bulan], jadi saya boleh mula pada [tarikh]. Jika perlu, saya boleh minta majikan semasa melepaskan saya lebih awal.”')},
+{q:Q('Are you willing to work extra hours or travel?','Adakah anda sanggup bekerja lebih masa atau berjalan jauh?'),l:Q('Flexibility, but also honesty. It is fine to ask how often and whether there is overtime pay or travel allowance.','Fleksibel tetapi jujur. Boleh tanya berapa kerap dan sama ada ada bayaran lebih masa atau elaun perjalanan.'),a:Q('“Yes, I’m comfortable with that when the work needs it. May I know roughly how often it happens?”','“Ya, saya selesa jika kerja memerlukannya. Boleh saya tahu lebih kurang berapa kerap ia berlaku?”')},
+{q:Q('Do you have any questions for us?','Ada apa-apa soalan untuk kami?'),l:Q('Always say yes. Ask 1–2 questions about the role, team or success. Do not ask only about salary or leave.','Sentiasa jawab ya. Tanya 1–2 soalan tentang peranan, pasukan atau kejayaan. Jangan tanya tentang gaji atau cuti sahaja.'),a:Q('“What does success look like for this {role} in the first 3 months?” or “Who would I work with most closely?”','“Apakah yang dianggap berjaya bagi {role} ini dalam 3 bulan pertama?” atau “Dengan siapa saya akan paling banyak bekerja?”')}
+];
+const ROLEQ={
+comms:[
+{q:Q('How would you handle negative comments about {company} on social media?','Bagaimana anda menangani komen negatif tentang {company} di media sosial?'),l:Q('Calm, quick and careful: check facts, follow the approval process, never argue in public.','Tenang, cepat dan berhati-hati: semak fakta, ikut proses kelulusan, jangan bertekak di khalayak.'),a:Q('“First I check the facts and tell my supervisor. I reply politely within the agreed time, move the details to private message, and log it. If it grows, I follow the crisis plan.”','“Mula-mula saya semak fakta dan maklumkan penyelia. Saya balas dengan sopan dalam masa yang ditetapkan, bawa butiran ke mesej peribadi, dan rekodkan. Jika ia membesar, saya ikut pelan krisis.”')},
+{q:Q('Give us a headline for a {company} community programme.','Beri tajuk berita untuk program komuniti {company}.'),l:Q('Short, clear and newsworthy. Who, what, where in one line.','Ringkas, jelas dan bernilai berita. Siapa, apa, di mana dalam satu baris.'),a:Q('“{company} launches free digital-skills workshops for youth in {location}.” Then I answer the 5Ws in the first paragraph.','“{company} lancar bengkel kemahiran digital percuma untuk belia di {location}.” Kemudian saya jawab 5W dalam perenggan pertama.')},
+{q:Q('How do you know if a campaign worked?','Bagaimana anda tahu sesebuah kempen berjaya?'),l:Q('Real numbers linked to the goal: reach, engagement, clicks, sign-ups, media coverage.','Angka sebenar yang dikaitkan dengan matlamat: capaian, interaksi, klik, pendaftaran, liputan media.'),a:Q('“I set the goal first, for example 300 sign-ups. Then I track reach, clicks and sign-ups weekly, report what worked, and change what didn’t.”','“Saya tetapkan matlamat dahulu, contohnya 300 pendaftaran. Kemudian saya pantau capaian, klik dan pendaftaran setiap minggu, laporkan apa yang berjaya, dan ubah yang tidak.”')},
+{q:Q('How do you write for both English and Malay audiences?','Bagaimana anda menulis untuk pembaca Inggeris dan Melayu?'),l:Q('You adapt the message, not translate word by word, and check terms and spelling against Dewan Bahasa dan Pustaka (DBP) references.','Anda menyesuaikan mesej, bukan terjemah perkataan demi perkataan, dan semak istilah serta ejaan dengan rujukan Dewan Bahasa dan Pustaka (DBP).'),a:Q('“I write each version for its readers. I keep the key message the same, adjust tone and examples, and check BM terms with DBP’s references.”','“Saya tulis setiap versi untuk pembacanya. Mesej utama sama, tetapi nada dan contoh disesuaikan, dan istilah BM disemak dengan rujukan DBP.”')}],
+admin:[
+{q:Q('Several people give you urgent tasks at once. What do you do?','Beberapa orang beri tugas segera serentak. Apa anda buat?'),l:Q('A clear method: check deadlines, ask your supervisor when tasks clash, keep everyone updated.','Kaedah jelas: semak tarikh akhir, tanya penyelia jika bertembung, maklumkan semua pihak.'),a:Q('“I list the tasks with their deadlines, do the most time-critical first, and if two clash I ask my supervisor which comes first. I tell each person when to expect their work.”','“Saya senaraikan tugas dan tarikh akhir, buat yang paling mendesak dahulu, dan jika bertembung saya tanya penyelia. Saya maklumkan setiap orang bila kerja mereka siap.”')},
+{q:Q('How do you keep files and records organised?','Bagaimana anda menyusun fail dan rekod?'),l:Q('A clear system (naming, folders, index) and care with personal data under the Personal Data Protection Act 2010.','Sistem yang jelas (penamaan, folder, indeks) dan berhati-hati dengan data peribadi di bawah Akta Perlindungan Data Peribadi 2010.'),a:Q('“I use one naming format, for example 2026-03_Invoice_ClientName, keep a file index, and lock files with personal data so only the right people can see them.”','“Saya guna satu format nama, contohnya 2026-03_Invois_NamaPelanggan, simpan indeks fail, dan kunci fail yang ada data peribadi supaya hanya orang berkenaan boleh lihat.”')},
+{q:Q('A visitor is angry because their document is late. What do you do?','Pelawat marah kerana dokumennya lambat. Apa anda buat?'),l:Q('Stay calm, listen, apologise for the wait, check the status, give a clear next step.','Bertenang, dengar, mohon maaf atas kelewatan, semak status, beri langkah seterusnya yang jelas.'),a:Q('“I’d listen without interrupting, apologise for the wait, check the status right away and give a clear time. Then I follow up so it doesn’t happen again.”','“Saya dengar tanpa menyampuk, mohon maaf atas kelewatan, terus semak status dan beri masa yang jelas. Kemudian saya susuli supaya ia tidak berulang.”')},
+{q:Q('Which office software can you use?','Perisian pejabat apa yang anda mahir?'),l:Q('Be specific and honest: Word (mail merge), Excel (XLOOKUP, pivot tables), Google Workspace, scanning and e-filing.','Nyatakan dengan khusus dan jujur: Word (mail merge), Excel (XLOOKUP, jadual pivot), Google Workspace, imbasan dan e-fail.'),a:Q('“I use Excel daily, including XLOOKUP and pivot tables for monthly reports. I’m comfortable with Word mail merge and Google Drive sharing.”','“Saya guna Excel setiap hari, termasuk XLOOKUP dan jadual pivot untuk laporan bulanan. Saya selesa dengan mail merge Word dan perkongsian Google Drive.”')}],
+software:[
+{q:Q('Walk me through a project you built.','Terangkan satu projek yang anda bina.'),l:Q('Problem, your part, tech choices and why, one challenge, and the result.','Masalah, peranan anda, pilihan teknologi dan sebabnya, satu cabaran, dan hasilnya.'),a:Q('“We needed [problem]. I built the [part] using [tech] because [reason]. The hard part was [challenge]; I solved it by [action]. It cut [task time] by [X%].”','“Kami perlukan [masalah]. Saya bina [bahagian] guna [teknologi] kerana [sebab]. Cabarannya [cabaran]; saya selesaikan dengan [tindakan]. Ia mengurangkan [masa tugas] sebanyak [X%].”')},
+{q:Q('How do you fix a bug you cannot reproduce?','Bagaimana anda membaiki pepijat yang tidak dapat diulang?'),l:Q('A calm method: logs, matching the user’s environment, narrowing it down, then a test so it stays fixed.','Kaedah tenang: log, padankan persekitaran pengguna, kecilkan skop, kemudian tulis ujian supaya kekal baik.'),a:Q('“I collect logs and steps from the user, copy their setup, add more logging, and narrow it down. Once fixed, I add a test so it can’t come back quietly.”','“Saya kumpul log dan langkah daripada pengguna, tiru persekitarannya, tambah log, dan kecilkan punca. Selepas baik, saya tambah ujian supaya ia tidak berulang.”')},
+{q:Q('How do you keep your code quality high?','Bagaimana anda memastikan kualiti kod tinggi?'),l:Q('Habits: code review, automated tests, clear names, small changes, CI.','Tabiat: semakan kod, ujian automatik, nama yang jelas, perubahan kecil, CI.'),a:Q('“Small pull requests, tests for the main paths, clear names, and I ask for review. CI runs the tests before anything is merged.”','“Pull request kecil, ujian untuk laluan utama, nama yang jelas, dan saya minta semakan. CI jalankan ujian sebelum apa-apa digabungkan.”')},
+{q:Q('Explain an API to a non-technical manager.','Terangkan API kepada pengurus bukan teknikal.'),l:Q('Plain words and a simple everyday example.','Bahasa mudah dan contoh harian.'),a:Q('“An API is like a waiter: our app gives an order, the waiter takes it to another system’s kitchen and brings back exactly what we asked for.”','“API seperti pelayan restoran: aplikasi kita buat pesanan, pelayan bawa ke dapur sistem lain dan bawa balik apa yang kita minta.”')}],
+cs:[
+{q:Q('How do you calm down an upset customer?','Bagaimana anda menenangkan pelanggan yang marah?'),l:Q('Listen, show you understand, apologise for their experience, solve or pass it on, then follow up.','Dengar, tunjuk anda faham, mohon maaf atas pengalaman mereka, selesaikan atau rujuk, kemudian susuli.'),a:Q('“I let them finish, repeat the problem back so they know I understand, apologise for the trouble, and tell them exactly what I’ll do and by when.”','“Saya biar mereka habis bercakap, ulang masalah supaya mereka tahu saya faham, mohon maaf atas kesulitan, dan beritahu apa yang akan saya buat serta bila.”')},
+{q:Q('A customer asks for something against company policy.','Pelanggan minta sesuatu yang melanggar polisi syarikat.'),l:Q('Firm but kind. Explain simply and offer what you CAN do.','Tegas tetapi baik. Terangkan dengan mudah dan tawarkan apa yang BOLEH dibuat.'),a:Q('“I can’t do [request] because of [simple reason], but I can [alternative]. Would that help?”','“Saya tidak dapat [permintaan] kerana [sebab mudah], tetapi saya boleh [alternatif]. Adakah itu membantu?”')},
+{q:Q('How do you handle many calls or chats at once?','Bagaimana anda mengurus banyak panggilan atau chat serentak?'),l:Q('Stay organised: prioritise urgent cases, use templates wisely, never leave a customer without an update.','Kekal teratur: utamakan kes segera, guna templat dengan bijak, jangan biar pelanggan tanpa makluman.'),a:Q('“I sort by urgency, use saved replies for common questions so I have time for harder ones, and give each customer a time for my next update.”','“Saya susun ikut kesegeraan, guna jawapan simpanan untuk soalan biasa supaya ada masa untuk kes sukar, dan beri setiap pelanggan masa kemas kini seterusnya.”')},
+{q:Q('Which languages can you serve customers in?','Dalam bahasa apa anda boleh melayan pelanggan?'),l:Q('Honest levels. In Sarawak, extra languages such as Iban, Mandarin or Hokkien can be a plus.','Tahap yang jujur. Di Sarawak, bahasa tambahan seperti Iban, Mandarin atau Hokkien boleh menjadi kelebihan.'),a:Q('“BM and English fluently, and conversational [language]. I’m happy to keep improving.”','“BM dan Inggeris dengan fasih, dan [bahasa] untuk perbualan. Saya sedia terus memperbaiki.”')}],
+accounts:[
+{q:Q('Walk me through a bank reconciliation.','Terangkan langkah penyesuaian bank.'),l:Q('Compare the bank statement with the cash book, find timing differences (like unpresented cheques), adjust, and investigate anything left.','Banding penyata bank dengan buku tunai, cari perbezaan masa (seperti cek belum dikemukakan), selaraskan, dan siasat baki perbezaan.'),a:Q('“I match each item in the bank statement and cash book, list unpresented cheques and deposits in transit, record bank charges, and make sure the adjusted balances agree.”','“Saya padankan setiap item dalam penyata bank dan buku tunai, senaraikan cek belum dikemukakan dan deposit dalam transit, rekod caj bank, dan pastikan baki terlaras sama.”')},
+{q:Q('Which accounting software have you used?','Perisian perakaunan apa yang pernah anda guna?'),l:Q('Be specific and honest. Common ones in Malaysia include SQL Account, AutoCount, UBS, Xero and QuickBooks.','Nyatakan dengan khusus dan jujur. Yang biasa di Malaysia termasuk SQL Account, AutoCount, UBS, Xero dan QuickBooks.'),a:Q('“I used AutoCount daily for invoices and payment vouchers, and Excel for month-end schedules. I learn new systems quickly.”','“Saya guna AutoCount setiap hari untuk invois dan baucar bayaran, dan Excel untuk jadual hujung bulan. Saya cepat belajar sistem baharu.”')},
+{q:Q('How do you avoid mistakes when keying in many invoices?','Bagaimana anda elak kesilapan semasa memasukkan banyak invois?'),l:Q('Checks you actually do: batch totals, matching to POs, a second look before posting.','Semakan yang anda buat: jumlah kelompok, padanan dengan PO, semakan kedua sebelum pos.'),a:Q('“I compare batch totals before and after keying, match invoices to purchase orders, and review exceptions before posting.”','“Saya banding jumlah kelompok sebelum dan selepas memasukkan data, padankan invois dengan pesanan belian, dan semak pengecualian sebelum pos.”')},
+{q:Q('What do you know about e-Invoicing and SST?','Apa yang anda tahu tentang e-Invois dan SST?'),l:Q('Awareness that LHDN is rolling out e-Invoicing in phases and that SST rules apply to some goods and services. Be honest about your level.','Sedar bahawa LHDN melaksanakan e-Invois secara berfasa dan peraturan SST terpakai bagi sesetengah barang dan perkhidmatan. Jujur tentang tahap anda.'),a:Q('“I know e-Invoicing is being phased in by LHDN and invoices go through MyInvois. I’ve [your real experience] and I keep up with LHDN’s guidelines.”','“Saya tahu e-Invois dilaksanakan berfasa oleh LHDN melalui MyInvois. Saya pernah [pengalaman sebenar] dan sentiasa mengikuti garis panduan LHDN.”')}],
+sales:[
+{q:Q('Sell me this pen.','Jual pen ini kepada saya.'),l:Q('Ask questions first, find the need, link features to benefits, then ask for the sale.','Tanya soalan dahulu, cari keperluan, kaitkan ciri dengan manfaat, kemudian minta jualan.'),a:Q('“When did you last sign something important? … This pen writes smoothly first time, so you never look unprepared. Shall I get you two?”','“Bila kali terakhir anda menandatangani dokumen penting? … Pen ini terus lancar, jadi anda tidak nampak tidak bersedia. Mahu saya sediakan dua?”')},
+{q:Q('How do you handle rejection?','Bagaimana anda menangani penolakan?'),l:Q('Resilience: you learn from a “no” and keep going.','Daya tahan: anda belajar daripada “tidak” dan teruskan.'),a:Q('“I don’t take it personally. I ask what stopped them, note it, and adjust my pitch. Many of my sales came on the second or third follow-up.”','“Saya tidak ambil hati. Saya tanya apa halangannya, catat, dan ubah cara saya. Banyak jualan saya datang pada susulan kedua atau ketiga.”')},
+{q:Q('How would you find new customers in {location}?','Bagaimana anda cari pelanggan baharu di {location}?'),l:Q('A real plan: referrals, local networks and associations, social media, events.','Pelan sebenar: rujukan, rangkaian dan persatuan tempatan, media sosial, acara.'),a:Q('“I’d start with referrals from current customers, join local business groups and events in {location}, and use social media to follow up warm leads.”','“Saya mula dengan rujukan pelanggan sedia ada, sertai kumpulan dan acara perniagaan di {location}, dan guna media sosial untuk susuli bakal pelanggan.”')},
+{q:Q('Tell me about a target you hit or missed.','Ceritakan sasaran yang anda capai atau terlepas.'),l:Q('Numbers and honesty. If you missed, what did you learn?','Angka dan kejujuran. Jika terlepas, apa yang anda pelajari?'),a:Q('“My target was RM[X] a month. I reached [Y%] by [action]. In one month I missed it; I learned to [lesson] and hit it the next month.”','“Sasaran saya RM[X] sebulan. Saya capai [Y%] dengan [tindakan]. Sebulan saya terlepas; saya belajar [pengajaran] dan capai bulan berikutnya.”')}],
+hr:[
+{q:Q('How would you handle a conflict between two staff?','Bagaimana anda tangani konflik antara dua staf?'),l:Q('Fair and documented: listen to both privately, find facts, apply policy, record the outcome.','Adil dan direkod: dengar kedua-dua secara peribadi, cari fakta, ikut polisi, rekod keputusan.'),a:Q('“I meet each person privately, get the facts, check the policy, then bring them together to agree next steps. I record everything and follow up.”','“Saya jumpa setiap orang secara peribadi, dapatkan fakta, semak polisi, kemudian satukan mereka untuk setuju langkah seterusnya. Saya rekod semua dan susuli.”')},
+{q:Q('Which labour law applies to staff in Sarawak?','Undang-undang buruh mana yang terpakai kepada staf di Sarawak?'),l:Q('Sarawak uses the Labour Ordinance (Sarawak) Cap. 76, not the Employment Act 1955. EPF, SOCSO and EIS apply nationally.','Sarawak guna Ordinan Buruh (Sarawak) Bab 76, bukan Akta Kerja 1955. KWSP, PERKESO dan SIP terpakai di seluruh negara.'),a:Q('“Staff in Sarawak are covered by the Labour Ordinance (Sarawak) Cap. 76 for things like hours, leave and notice. Statutory contributions like EPF, SOCSO and EIS are federal.”','“Staf di Sarawak dilindungi Ordinan Buruh (Sarawak) Bab 76 untuk waktu kerja, cuti dan notis. Caruman berkanun seperti KWSP, PERKESO dan SIP adalah persekutuan.”')},
+{q:Q('How do you keep employee data confidential?','Bagaimana anda menjaga kerahsiaan data pekerja?'),l:Q('Awareness of the Personal Data Protection Act 2010: collect only what is needed, limit access, store safely.','Sedar tentang Akta Perlindungan Data Peribadi 2010: kumpul yang perlu sahaja, hadkan akses, simpan dengan selamat.'),a:Q('“Only the people who need it can see it, files are password-protected, and copies of IC or payslips are never shared over personal chat.”','“Hanya yang perlu sahaja boleh lihat, fail dilindungi kata laluan, dan salinan IC atau slip gaji tidak dikongsi melalui chat peribadi.”')},
+{q:Q('How would you improve onboarding for new staff?','Bagaimana anda memperbaiki proses kemasukan staf baharu?'),l:Q('Practical ideas: a first-week plan, a buddy, ready equipment, check-ins at 30/60/90 days.','Idea praktikal: pelan minggu pertama, rakan pembimbing, peralatan sedia, semakan pada hari 30/60/90.'),a:Q('“A simple checklist so laptops and accounts are ready on day one, a buddy for the first month, and short check-ins at 30, 60 and 90 days.”','“Senarai semak ringkas supaya komputer dan akaun sedia pada hari pertama, rakan pembimbing untuk bulan pertama, dan semakan ringkas pada hari 30, 60 dan 90.”')}],
+custom:[
+{q:Q('What does a normal day as {role} look like to you?','Bagaimana hari biasa sebagai {role} pada pandangan anda?'),l:Q('That you understand the real job, not just the title. Use the job ad’s duties.','Bahawa anda faham kerja sebenar, bukan sekadar nama jawatan. Guna tugas dalam iklan kerja.'),a:Q('“From the job ad, I expect to [duty 1], [duty 2] and [duty 3]. In my last role I did similar work, for example [example].”','“Berdasarkan iklan, saya jangka akan [tugas 1], [tugas 2] dan [tugas 3]. Di tempat kerja terakhir saya buat kerja serupa, contohnya [contoh].”')},
+{q:Q('What skills make someone great at {role}?','Apakah kemahiran yang menjadikan seseorang hebat sebagai {role}?'),l:Q('2–3 skills from the job ad, and proof you have them.','2–3 kemahiran daripada iklan kerja, dan bukti anda memilikinya.'),a:Q('“I think [skill 1] and [skill 2] matter most. I showed [skill 1] when I [example with a result].”','“Saya rasa [kemahiran 1] dan [kemahiran 2] paling penting. Saya tunjukkan [kemahiran 1] apabila saya [contoh dengan hasil].”')},
+{q:Q('Tell me about a time you used a key {role} skill to solve a problem.','Ceritakan bila anda guna kemahiran utama {role} untuk selesaikan masalah.'),l:Q('A STAR story with a clear result.','Cerita STAR dengan hasil yang jelas.'),a:Q('“(S) [Situation]. (T) I had to [task]. (A) I [actions]. (R) As a result, [result with a number].”','“(S) [Situasi]. (T) Saya perlu [tugas]. (A) Saya [tindakan]. (R) Hasilnya, [hasil dengan angka].”')},
+{q:Q('What would you do in your first 30 days at {company}?','Apa yang anda akan buat dalam 30 hari pertama di {company}?'),l:Q('A humble, practical plan: learn, meet people, deliver a small early win.','Pelan praktikal dan rendah diri: belajar, kenal orang, beri hasil kecil yang awal.'),a:Q('“Learn the systems and people first, ask lots of questions, then take on one small task I can finish well to build trust.”','“Belajar sistem dan kenal orang dahulu, banyak bertanya, kemudian ambil satu tugas kecil yang boleh saya siapkan dengan baik untuk membina kepercayaan.”')}]
+};
+const QUIZ=[
+{q:Q('Your online interview starts at 10:00. When should you join?','Temuduga dalam talian bermula 10:00. Bila anda patut masuk?'),o:[Q('9:50, after testing camera and mic','9:50, selepas uji kamera dan mikrofon'),Q('Exactly 10:00','Tepat 10:00'),Q('10:05, they will be late too','10:05, mereka pun lambat')],c:0,w:Q('Join 5–10 minutes early after a tech check. Late feels careless.','Masuk 5–10 minit awal selepas uji peralatan. Lewat nampak cuai.')},
+{q:Q('HR asks why you are leaving your job. Best answer?','HR tanya kenapa anda mahu berhenti kerja. Jawapan terbaik?'),o:[Q('“My boss is terrible.”','“Bos saya teruk.”'),Q('“I want to grow in X, and this role offers that.”','“Saya mahu berkembang dalam X, dan jawatan ini menawarkannya.”'),Q('“The pay is too low.”','“Gaji terlalu rendah.”')],c:1,w:Q('Stay positive and talk about growth.','Kekal positif dan bercakap tentang perkembangan.')},
+{q:Q('The interviewer does not offer a handshake. What do you do?','Penemuduga tidak menghulurkan tangan. Apa anda buat?'),o:[Q('Reach out and shake anyway','Hulur tangan juga'),Q('Smile, nod, place your right hand on your chest','Senyum, angguk, letak tangan kanan di dada'),Q('Sit down without greeting','Duduk tanpa memberi salam')],c:1,w:Q('A respectful greeting that works across Malaysian cultures. Let them lead on handshakes.','Salam hormat yang sesuai untuk semua budaya di Malaysia. Biar mereka yang mulakan jabat tangan.')},
+{q:Q('How long should “Tell me about yourself” take?','Berapa lama jawapan “Ceritakan tentang diri anda”?'),o:[Q('About 10 seconds','Kira-kira 10 saat'),Q('About 60–90 seconds','Kira-kira 60–90 saat'),Q('About 5 minutes','Kira-kira 5 minit')],c:1,w:Q('Long enough to show fit, short enough to keep attention.','Cukup untuk tunjuk kesesuaian, cukup ringkas untuk kekal menarik.')},
+{q:Q('What does STAR stand for?','Apakah maksud STAR?'),o:[Q('Situation, Task, Action, Result','Situasi, Tugas, Aksi, Hasil'),Q('Start, Talk, Answer, Repeat','Mula, Cakap, Jawab, Ulang'),Q('Skill, Time, Attitude, Reason','Kemahiran, Masa, Sikap, Sebab')],c:0,w:Q('Use it for every “tell me about a time…” question.','Guna untuk setiap soalan “ceritakan satu situasi…”.')},
+{q:Q('Safest outfit for a corporate interview in Kuching?','Pakaian paling selamat untuk temuduga korporat di Kuching?'),o:[Q('T-shirt and jeans','Baju-T dan jean'),Q('Collared shirt or blouse (or baju kurung / batik), dark trousers or long skirt, closed shoes','Kemeja berkolar atau blaus (atau baju kurung / batik), seluar gelap atau skirt labuh, kasut tertutup'),Q('Shorts and sandals because it is hot','Seluar pendek dan sandal kerana panas')],c:1,w:Q('When unsure, dress one level more formal than the staff.','Jika ragu, berpakaian satu tahap lebih formal daripada staf.')},
+{q:Q('Your internet drops during a video interview. What now?','Internet terputus semasa temuduga video. Apa sekarang?'),o:[Q('Give up and hope they call','Putus asa dan harap mereka telefon'),Q('Rejoin quickly or WhatsApp / call the recruiter using your backup','Masuk semula segera atau WhatsApp / telefon perekrut menggunakan sandaran'),Q('Wait a week for an email','Tunggu seminggu untuk e-mel')],c:1,w:Q('Have the recruiter’s number and a mobile hotspot ready before you start.','Simpan nombor perekrut dan hotspot telefon sebelum bermula.')},
+{q:Q('They ask “Any questions for us?” Best reply?','Mereka tanya “Ada soalan untuk kami?” Jawapan terbaik?'),o:[Q('“No, all clear.”','“Tiada, semua jelas.”'),Q('“How many days of leave do I get?”','“Berapa hari cuti saya dapat?”'),Q('“What does success look like in the first 3 months?”','“Apakah yang dianggap berjaya dalam 3 bulan pertama?”')],c:2,w:Q('It shows interest in doing the job well.','Ia menunjukkan anda berminat untuk buat kerja dengan baik.')},
+{q:Q('Asked your expected salary, you should…','Apabila ditanya gaji dijangka, anda patut…'),o:[Q('Say “anything is fine”','Kata “berapa pun boleh”'),Q('Give a researched range and stay open on the package','Beri julat yang dikaji dan terbuka pada pakej'),Q('Ask for double your last salary','Minta dua kali ganda gaji terakhir')],c:1,w:Q('Research 5–10 real ads for the role and area first.','Kaji 5–10 iklan sebenar bagi jawatan dan kawasan itu dahulu.')},
+{q:Q('After the interview, the best next step is…','Selepas temuduga, langkah terbaik ialah…'),o:[Q('A short thank-you email within 24 hours','E-mel terima kasih ringkas dalam 24 jam'),Q('Calling HR every day','Telefon HR setiap hari'),Q('Posting about it on social media','Hantar hantaran di media sosial')],c:0,w:Q('Polite, quick and memorable. Follow up once if you hear nothing by the date they gave.','Sopan, cepat dan diingati. Susuli sekali jika tiada berita selepas tarikh yang mereka beri.')}
+];
+const CHECK=[
+{id:'d1',t:Q('24 hours before','24 jam sebelum'),i:[Q('Re-read the job ad and pick 3 skills to highlight','Baca semula iklan kerja dan pilih 3 kemahiran untuk ditonjolkan'),Q('Finish your company research (Module 1)','Lengkapkan kajian syarikat (Modul 1)'),Q('Practise 10 flashcards out loud','Latih 10 kad imbas dengan bersuara'),Q('Prepare and iron your outfit','Sediakan dan gosok pakaian'),Q('Ready your documents: resume, IC copy, certificates (certified copies if asked)','Sediakan dokumen: resume, salinan IC, sijil (salinan diakui sah jika diminta)'),Q('Plan your route or test the video link','Rancang laluan atau uji pautan video'),Q('Sleep early','Tidur awal')]},
+{id:'d2',t:Q('1 hour before','1 jam sebelum'),i:[Q('Eat something light and drink water','Makan ringan dan minum air'),Q('Phone on silent (keep it for the backup call only)','Telefon dalam mod senyap (untuk panggilan sandaran sahaja)'),Q('Online: check camera, mic, lighting, charger, hotspot','Dalam talian: semak kamera, mikrofon, cahaya, pengecas, hotspot'),Q('In person: leave early to arrive 10–15 minutes before','Bersemuka: bertolak awal untuk tiba 10–15 minit sebelum'),Q('Review your 3 best STAR stories','Ulang kaji 3 cerita STAR terbaik anda'),Q('Pen, notebook and document folder ready','Pen, buku nota dan fail dokumen sedia')]},
+{id:'d3',t:Q('During','Semasa'),i:[Q('Greet everyone politely, including security and reception','Beri salam kepada semua dengan sopan, termasuk pengawal dan penyambut tetamu'),Q('Sit up straight; look at the person (or the camera)','Duduk tegak; pandang orang itu (atau kamera)'),Q('Use STAR with numbers for examples','Guna STAR dengan angka untuk contoh'),Q('Ask 1–2 good questions','Tanya 1–2 soalan yang baik'),Q('Thank them and ask about next steps','Ucap terima kasih dan tanya langkah seterusnya')]},
+{id:'d4',t:Q('After','Selepas'),i:[Q('Send a thank-you email within 24 hours','Hantar e-mel terima kasih dalam 24 jam'),Q('Write down the questions and how you answered','Catat soalan dan cara anda menjawab'),Q('Follow up once if no reply by the date they gave','Susuli sekali jika tiada jawapan selepas tarikh yang diberi'),Q('Update this guide for your next interview','Kemas kini panduan ini untuk temuduga seterusnya')]}
+];
+const CHEAT={
+mm:[
+{c:'n1',t:Q('🎯 Before','🎯 Sebelum'),i:[Q('Research the company','Kaji syarikat'),Q('Practise out loud','Latih dengan bersuara'),Q('Outfit & documents ready','Pakaian & dokumen sedia')]},
+{c:'n2',t:Q('💻 Online','💻 Dalam talian'),i:[Q('Camera at eye level','Kamera paras mata'),Q('Light in front of you','Cahaya di hadapan anda'),Q('Quiet room, plain background','Bilik senyap, latar kosong')]},
+{c:'n3',t:Q('🏢 In person','🏢 Bersemuka'),i:[Q('Arrive 10–15 min early','Tiba 10–15 minit awal'),Q('Polite to everyone','Sopan kepada semua'),Q('Bring printed copies','Bawa salinan bercetak')]},
+{c:'n4',t:Q('🗣️ Answers','🗣️ Jawapan'),i:[Q('STAR + numbers','STAR + angka'),Q('Short and honest','Ringkas dan jujur'),Q('Link to the job ad','Kaitkan dengan iklan kerja')]},
+{c:'n5',t:Q('❓ Your questions','❓ Soalan anda'),i:[Q('Success in 3 months?','Kejayaan dalam 3 bulan?'),Q('Team & training?','Pasukan & latihan?'),Q('Next steps?','Langkah seterusnya?')]},
+{c:'n6',t:Q('📧 After','📧 Selepas'),i:[Q('Thank-you email in 24h','E-mel terima kasih dalam 24 jam'),Q('Note what was asked','Catat soalan yang ditanya'),Q('Follow up once','Susuli sekali')]}],
+online:[Q('Test the link, camera and mic 15 minutes early','Uji pautan, kamera dan mikrofon 15 minit awal'),Q('Camera at eye level; sit about an arm’s length away','Kamera paras mata; duduk kira-kira sepanjang lengan'),Q('Face a window or lamp; avoid a bright window behind you','Hadap tingkap atau lampu; elak tingkap terang di belakang'),Q('Plain, tidy background; use a simple blur if needed','Latar kosong dan kemas; guna kabur latar jika perlu'),Q('Use earphones; mute when not speaking','Guna fon telinga; matikan mikrofon bila tidak bercakap'),Q('Look at the camera when you answer','Pandang kamera semasa menjawab'),Q('Show your full name as your display name','Paparkan nama penuh sebagai nama paparan'),Q('Keep a phone hotspot and the recruiter’s number ready','Sediakan hotspot telefon dan nombor perekrut')],
+inperson:[Q('Arrive 10–15 minutes early; plan for traffic and parking','Tiba 10–15 minit awal; ambil kira trafik dan parkir'),Q('Greet with a smile; use titles like Encik, Puan, Tuan or Dr.','Beri salam sambil senyum; guna gelaran seperti Encik, Puan, Tuan atau Dr.'),Q('Let the interviewer lead on handshakes; a hand on the chest and a nod is also respectful','Biar penemuduga mulakan jabat tangan; tangan di dada dan angguk juga tanda hormat'),Q('Sit only when invited; keep your bag on the floor','Duduk apabila dipelawa; letak beg di lantai'),Q('Bring a folder: resume, IC copy, certificates, pen','Bawa fail: resume, salinan IC, sijil, pen'),Q('Phone on silent and out of sight','Telefon senyap dan disimpan')],
+dos:[Q('Join or arrive early','Masuk atau tiba awal'),Q('Research the company before you go','Kaji syarikat sebelum pergi'),Q('Give examples with numbers (STAR)','Beri contoh dengan angka (STAR)'),Q('Be honest when you don’t know','Jujur jika tidak tahu'),Q('Speak clearly and at a calm pace','Bercakap dengan jelas dan tenang'),Q('Say thank you at the end','Ucap terima kasih di akhir')],
+donts:[Q('Complain about past bosses or companies','Merungut tentang bos atau syarikat lama'),Q('Check your phone','Membelek telefon'),Q('Make up qualifications or experience','Mereka-reka kelayakan atau pengalaman'),Q('Interrupt the interviewer','Menyampuk penemuduga'),Q('Ask about salary and leave first thing','Tanya gaji dan cuti pada awal temuduga'),Q('Wear strong perfume or eat strong-smelling food just before','Memakai minyak wangi kuat atau makan makanan berbau sejurus sebelum')],
+dress:{
+formal:{fig:'👔 👗 👞',w:[Q('Long-sleeved collared shirt or modest blouse','Kemeja berkolar lengan panjang atau blaus sopan'),Q('Baju kurung, baju Melayu or neat batik','Baju kurung, baju Melayu atau batik yang kemas'),Q('Dark trousers or a skirt below the knee','Seluar gelap atau skirt melepasi lutut'),Q('Closed, clean shoes','Kasut tertutup dan bersih'),Q('Plain tudung in a neutral colour if you wear one','Tudung kosong warna neutral jika memakainya'),Q('Optional blazer or tie for senior roles','Blazer atau tali leher pilihan untuk jawatan kanan')],a:[Q('T-shirts, jeans, shorts','Baju-T, jean, seluar pendek'),Q('Slippers or sandals','Selipar atau sandal'),Q('Sleeveless, tight or see-through clothes','Pakaian tanpa lengan, ketat atau jarang'),Q('Loud prints or slogans','Corak terlalu terang atau slogan'),Q('Lots of jewellery','Barang kemas berlebihan'),Q('Wrinkled or stained clothes','Pakaian berkedut atau bertompok')]},
+casual:{fig:'👕 👖 👟',w:[Q('Neat polo or simple blouse','Polo kemas atau blaus ringkas'),Q('Chinos or slacks','Seluar chino atau slack'),Q('Clean loafers or plain sneakers (only if the company is casual)','Kasut loafer atau sneaker kosong yang bersih (jika syarikat kasual)'),Q('A light blazer or cardigan in the aircon','Blazer ringan atau kardigan dalam bilik berhawa dingin')],a:[Q('Ripped jeans','Jean koyak'),Q('Gym wear or caps','Pakaian sukan atau topi'),Q('Flip-flops','Selipar jepun'),Q('Clothes with big logos','Pakaian dengan logo besar')]}},
+local:[Q('Kuching is hot and humid: choose breathable fabric and carry a handkerchief','Kuching panas dan lembap: pilih kain yang selesa dan bawa sapu tangan'),Q('Batik and baju kurung are widely accepted as formal wear in Malaysia','Batik dan baju kurung diterima luas sebagai pakaian formal di Malaysia'),Q('Online: dress fully, not only the top half; plain colours look better on camera than thin stripes','Dalam talian: berpakaian lengkap, bukan separuh atas sahaja; warna kosong lebih elok di kamera berbanding jalur halus'),Q('Government and GLC panels expect formal wear and certified document copies when stated in the call letter','Panel kerajaan dan GLC mengharapkan pakaian formal dan salinan dokumen diakui sah jika dinyatakan dalam surat panggilan')]
+};
+
+/* ---------- state ---------- */
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const DEMO={preset:'comms',role:'Communication Executive',company:'Contoh Holdings Sdn Bhd',location:'Kuching, Sarawak',date:addDays(5),mode:'online',demo:true};
+let S=Object.assign({},DEMO,store.get('cfg',{}));
+let lang=store.get('lang',(navigator.language||'').toLowerCase().startsWith('ms')?'ms':'en');
+try{const p=new URLSearchParams(location.search);const m={role:'role',company:'company',loc:'location',date:'date',mode:'mode',set:'preset'};let any=false;for(const k in m){if(p.get(k)){S[m[k]]=p.get(k).slice(0,80);any=true}}if(any)S.demo=false;if(p.get('lang')==='ms'||p.get('lang')==='en')lang=p.get('lang')}catch(e){}
+if(!PRESETS[S.preset])S.preset='custom';
+const t=k=>T[lang][k];
+const L=o=>o[lang];
+const fill=s=>s.replace(/\{role\}/g,esc(S.role||'—')).replace(/\{company\}/g,esc(S.company||'—')).replace(/\{location\}/g,esc(S.location||'—'));
+const fillPlain=s=>s.replace(/\{role\}/g,S.role||'').replace(/\{company\}/g,S.company||'').replace(/\{location\}/g,S.location||'');
+
+/* ---------- toast ---------- */
+let tt;const toast=m=>{const el=$('#toast');el.textContent=m;el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,2600)};
+
+/* ---------- pass / hero ---------- */
+const checks=()=>store.get('checks',{});
+const totalItems=CHECK.reduce((a,p)=>a+p.i.length,0);
+const readiness=()=>{const c=checks();const n=Object.values(c).filter(Boolean).length;return Math.round(n/totalItems*100)};
+function renderPass(){
+ $('#heroTitle').innerHTML=fill(t('heroT'));
+ $('#demoBadge').hidden=!S.demo;
+ $('#pRole').textContent=S.role||'—';$('#pCompany').textContent=S.company||'—';$('#pLoc').textContent=S.location||'—';
+ $('#pMode').textContent=S.mode==='inperson'?t('INPERSON'):t('ONLINE');
+ let ds='—',dl=t('noDate');
+ if(S.date){const d=new Date(S.date+'T00:00:00');if(!isNaN(d)){ds=d.toLocaleDateString(lang==='ms'?'ms-MY':'en-MY',{weekday:'short',day:'numeric',month:'short',year:'numeric'});const today=new Date();today.setHours(0,0,0,0);dl=t('daysLeft')(Math.round((d-today)/864e5))}}
+ $('#pDate').textContent=ds;$('#pDays').textContent=dl;
+ const r=readiness();$('#ringVal').style.strokeDashoffset=263.9*(1-r/100);$('#ringTxt').textContent=r+'%';
+ document.title=(S.role?S.role+' · ':'')+'Interview PrepPass';
+}
+
+/* ---------- module 1 ---------- */
+const notes=store.get('notes',{});
+const NOTE_CARDS=[
+{k:'bg',ic:'🏢',t:Q('Company background','Latar belakang syarikat'),p:[Q('What does {company} do, and who are its customers?','Apa yang {company} buat, dan siapa pelanggannya?'),Q('Private, GLC, government agency or NGO? How big?','Swasta, GLC, agensi kerajaan atau NGO? Sebesar mana?'),Q('Any news in the last 12 months (projects, awards, expansion)?','Ada berita dalam 12 bulan terakhir (projek, anugerah, pembesaran)?'),Q('Its mission or values, in your own words','Misi atau nilainya, dalam bahasa anda sendiri')]},
+{k:'cu',ic:'🤝',t:Q('Work culture & team dynamics','Budaya kerja & dinamik pasukan'),p:[Q('Formal or relaxed? Office, hybrid or field work?','Formal atau santai? Pejabat, hibrid atau kerja lapangan?'),Q('Who would be on your team, and who would you report to?','Siapa dalam pasukan anda, dan kepada siapa anda melapor?'),Q('What do staff post about on LinkedIn or Facebook?','Apa yang staf kongsi di LinkedIn atau Facebook?')]},
+{k:'mg',ic:'🧭',t:Q('Management style','Gaya pengurusan'),p:[Q('Top-down or open to ideas? Look for clues in reviews and interviews.','Arahan dari atas atau terbuka kepada idea? Cari petunjuk dalam ulasan dan temu bual.'),Q('How is performance reviewed (KPIs, yearly appraisal)?','Bagaimana prestasi dinilai (KPI, penilaian tahunan)?'),Q('Is there training or a clear promotion path?','Adakah latihan atau laluan kenaikan pangkat yang jelas?')]},
+{k:'rv',ic:'⭐',t:Q('What reviews say (your findings)','Apa kata ulasan (dapatan anda)'),p:null}
+];
+function linkSet(){
+ const c=encodeURIComponent(S.company||''),r=encodeURIComponent(S.role||''),l=encodeURIComponent(S.location||'');
+ return [['Google','https://www.google.com/search?q='+c+'+'+l],['Google News','https://news.google.com/search?q='+c],['LinkedIn','https://www.linkedin.com/search/results/companies/?keywords='+c],['Glassdoor','https://www.glassdoor.com/Search/results.htm?keyword='+c],['Indeed (MY)','https://malaysia.indeed.com/cmp?q='+c],['JobStreet','https://my.jobstreet.com/'+(r?r.replace(/%20/g,'-')+'-jobs':'')],['MYFutureJobs','https://myfuturejobs.gov.my/'],['SSM e-Info','https://www.ssm-einfo.my/']];
+}
+function renderCompany(){
+ const pay=`<div class="card"><h3>💰 ${t('pay_h')}</h3>
+ <div class="fact"><b>RM1,700</b><span>${t('pay_mw')}</span></div>
+ <div class="fact"><b>13%</b><span>${t('pay_epf')}</span></div>
+ <p style="margin:8px 0">${fill(t('pay_more'))}</p>
+ <p class="src">${t('pay_src')} <a href="https://gajiminimum.mohr.gov.my/wp-content/uploads/PUA%20376.pdf" target="_blank" rel="noopener">P.U.(A) 376/2024</a> · <a href="https://www.kwsp.gov.my/" target="_blank" rel="noopener">KWSP / EPF</a> · <a href="https://www.perkeso.gov.my/" target="_blank" rel="noopener">PERKESO</a></p>
+ <textarea data-note="pay" aria-label="${t('pay_h')}" placeholder="RM____ – RM____ · ${t('notesPh')}">${esc(notes.pay||'')}</textarea></div>`;
+ const cards=NOTE_CARDS.map(c=>`<div class="card"><h3>${c.ic} ${L(c.t)}</h3>${c.p?`<ul>${c.p.map(x=>`<li>${fill(L(x))}</li>`).join('')}</ul>`:`<ul>${t('rev').map(x=>`<li>${x}</li>`).join('')}</ul>`}<textarea data-note="${c.k}" aria-label="${L(c.t)}" placeholder="${t('notesPh')}">${esc(notes[c.k]||'')}</textarea></div>`).join('');
+ $('#companyBody').innerHTML=`<h2 class="h2">${t('c_h')}</h2><p class="sub">${fill(t('c_sub'))}</p>
+ <div class="note warn"><span aria-hidden="true">⚠️</span><span>${t('c_note')}</span></div>
+ <div class="card" style="margin-bottom:14px"><h3>🔍 ${t('links')}: ${esc(S.company)}</h3><div class="links">${linkSet().map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${n} ↗</a>`).join('')}</div></div>
+ <div class="cards">${cards}${pay}
+ <div class="card"><h3>⚖️ ${t('law_h')}</h3><p style="margin:0">${t('law_b')}</p></div>
+ <div class="card"><h3>❓ ${t('ask_h')}</h3><ul>${t('ask').map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`;
+ $('#companyBody').querySelectorAll('textarea').forEach(ta=>ta.addEventListener('input',()=>{notes[ta.dataset.note]=ta.value;store.set('notes',notes)}));
+}
+
+/* ---------- module 2 ---------- */
+let filter='all',order=[],idx=0;
+const marks=()=>store.get('marks',{});
+function deck(){const r=(ROLEQ[S.preset]||ROLEQ.custom).map((x,i)=>Object.assign({type:'role',id:S.preset+i},x));const h=HRQ.map((x,i)=>Object.assign({type:'hr',id:'hr'+i},x));return filter==='hr'?h:filter==='role'?r:h.concat(r)}
+function resetOrder(shuffle){const d=deck();order=d.map((_,i)=>i);if(shuffle)for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}idx=0}
+function renderQA(){
+ $('#qaBody').innerHTML=`<h2 class="h2">${t('q_h')}</h2><p class="sub">${t('q_sub')}</p>
+ <div class="qa"><div>
+  <div class="toolbar" role="group" aria-label="Filter">
+   <button type="button" class="chip" data-f="all" aria-pressed="${filter==='all'}">${t('all')}</button>
+   <button type="button" class="chip" data-f="hr" aria-pressed="${filter==='hr'}">${t('hrQ')}</button>
+   <button type="button" class="chip" data-f="role" aria-pressed="${filter==='role'}">${t('roleQ')}: ${esc(S.role)}</button>
+   <button type="button" class="chip" id="shuf">🔀 ${t('shuffle')}</button>
+  </div>
+  <div class="flip" id="flip"><div class="flip-in">
+   <button type="button" class="face front" id="front" aria-label="${t('tapFlip')}"></button>
+   <div class="face back" id="back" tabindex="-1"></div>
+  </div></div>
+  <div class="navrow">
+   <button type="button" class="btn" id="prev">← ${t('prev')}</button>
+   <span class="count" id="cnt"></span>
+   <button type="button" class="btn" id="next">${t('next')} →</button>
+  </div>
+  <div class="navrow" style="justify-content:flex-start">
+   <button type="button" class="btn primary" id="mGot">${t('got')}</button>
+   <button type="button" class="btn" id="mAgain">${t('again')}</button>
+  </div>
+  <div style="margin-top:14px"><div class="meter"><i id="kMeter"></i></div><div class="count" id="kTxt" style="margin-top:4px"></div></div>
+ </div>
+ <div>
+  <div class="card" style="margin-bottom:14px"><h3>⭐ ${t('star_h')}</h3>${t('star').map(([l,n,d])=>`<div class="fact"><b style="color:var(--red)">${l}</b><span><b style="font-size:16px">${n}</b> · ${d}</span></div>`).join('')}</div>
+  <div class="card quiz" id="quiz"></div>
+ </div></div>`;
+ $('#qaBody').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;resetOrder(false);renderQA()});
+ $('#shuf').onclick=()=>{resetOrder(true);drawCard()};
+ $('#front').onclick=flipCard;$('#back').onclick=flipCard;
+ $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+ $('#mGot').onclick=()=>mark(true);$('#mAgain').onclick=()=>mark(false);
+ drawCard();renderQuiz();
+}
+function fitCard(){const fi=$('.flip-in');if(!fi)return;fi.style.height='auto';const h=Math.max($('#front').scrollHeight,$('#back').scrollHeight,300);fi.style.height=h+'px';$('#flip').style.minHeight=h+'px'}
+window.addEventListener('resize',()=>{if(!$('#m-qa').hidden)fitCard()});
+function flipCard(){const f=$('#flip');f.classList.toggle('on');if(f.classList.contains('on'))$('#back').focus({preventScroll:true});else $('#front').focus({preventScroll:true})}
+function step(d){const n=order.length;idx=(idx+d+n)%n;$('#flip').classList.remove('on');setTimeout(drawCard,120)}
+function mark(v){const d=deck(),c=d[order[idx]],m=marks();m[c.id]=v;store.set('marks',m);toast(v?'✓':'↻');step(1)}
+function drawCard(){
+ const d=deck();if(!order.length||order.length!==d.length)resetOrder(false);
+ const c=d[order[idx]],m=marks();
+ const tag=c.type==='hr'?`<span class="tag">${t('hrQ')}</span>`:`<span class="tag role">${esc(S.role)}</span>`;
+ const st=m[c.id]===true?' ✓':m[c.id]===false?' ↻':'';
+ $('#front').innerHTML=`${tag}<span class="q">${fill(L(c.q))}</span><span class="hint">👆 ${t('tapFlip')}${st}</span>`;
+ $('#back').innerHTML=`${tag}<h4>✅ ${t('look')}</h4><div class="look">${fill(L(c.l))}</div><h4>💬 ${t('sample')}</h4><div class="ans">${fill(L(c.a))}</div>`;
+ $('#cnt').textContent=(idx+1)+' / '+d.length;
+ fitCard();
+ const k=d.filter(x=>m[x.id]===true).length;$('#kMeter').style.width=(k/d.length*100)+'%';$('#kTxt').textContent=k+' / '+d.length+' '+t('known');
+}
+let qz={i:-1,s:0,ans:null};
+function renderQuiz(){
+ const el=$('#quiz');const best=store.get('best',null);
+ if(qz.i<0){el.innerHTML=`<h3>🎮 ${t('quiz_h')}</h3><p style="margin:0 0 12px">${t('quiz_sub')}</p>${best!=null?`<p class="count">${t('qBest')}: ${best}/${QUIZ.length}</p>`:''}<button type="button" class="btn dark" id="qGo">${t('qStart')}</button>`;$('#qGo').onclick=()=>{qz={i:0,s:0,ans:null};renderQuiz()};return}
+ if(qz.i>=QUIZ.length){if(best==null||qz.s>best)store.set('best',qz.s);el.innerHTML=`<h3>🏁 ${t('qDone')}</h3><div class="score">${qz.s}/${QUIZ.length}</div><p>${qz.s>=8?'🌟🌟🌟':qz.s>=5?'🌟🌟':'🌟'}</p><button type="button" class="btn dark" id="qGo">${t('qRetry')}</button>`;$('#qGo').onclick=()=>{qz={i:0,s:0,ans:null};renderQuiz()};return}
+ const q=QUIZ[qz.i];
+ el.innerHTML=`<div class="count">${t('qOf')(qz.i+1,QUIZ.length)} · ⭐ ${qz.s}</div><div class="meter" style="margin:6px 0 10px"><i style="width:${qz.i/QUIZ.length*100}%"></i></div><h3>${L(q.q)}</h3>${q.o.map((o,i)=>`<button type="button" class="opt${qz.ans==null?'':i===q.c?' ok':i===qz.ans?' no':''}" data-o="${i}" ${qz.ans!=null?'disabled':''}>${L(o)}</button>`).join('')}${qz.ans!=null?`<div class="why">${qz.ans===q.c?'✅':'💡'} ${L(q.w)}</div><button type="button" class="btn dark" id="qNx">${t('qNext')} →</button>`:''}`;
+ el.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{qz.ans=+b.dataset.o;if(qz.ans===q.c)qz.s++;renderQuiz()});
+ const nx=$('#qNx');if(nx){nx.onclick=()=>{qz.i++;qz.ans=null;renderQuiz()};nx.focus({preventScroll:true})}
+}
+
+/* ---------- module 3 ---------- */
+function renderCheat(){
+ const li=a=>a.map(x=>`<li>${L(x)}</li>`).join('');
+ const dr=(k,title,who)=>{const d=CHEAT.dress[k];return `<div class="card"><h3>${title}</h3><p class="src" style="margin:0 0 8px">${who}</p><div class="fig" aria-hidden="true">${d.fig}</div><p style="margin:6px 0 2px"><span class="pill g">✓ ${t('wear')}</span></p><ul>${li(d.w)}</ul><p style="margin:10px 0 2px"><span class="pill r">✕ ${t('avoid')}</span></p><ul>${li(d.a)}</ul></div>`};
+ const online=`<div class="card"><h3>💻 ${t('on_h')}</h3><ul>${li(CHEAT.online)}</ul></div>`,inp=`<div class="card"><h3>🏢 ${t('ip_h')}</h3><ul>${li(CHEAT.inperson)}</ul></div>`;
+ $('#cheatBody').innerHTML=`<h2 class="h2">${t('ch_h')}</h2><p class="sub">${t('ch_sub')}</p>
+ <div class="mm" role="list">${CHEAT.mm.map(n=>`<div class="node ${n.c}" role="listitem"><b>${L(n.t)}</b><ul>${li(n.i)}</ul></div>`).join('')}<div class="core">${t('core')}<br>${esc(S.role)}</div><div class="spare"></div><div class="spare2"></div></div>
+ <div class="cards" style="margin-bottom:26px">${S.mode==='inperson'?inp+online:online+inp}</div>
+ <div class="dd"><div class="do"><h3>✅ ${t('dd_do')}</h3><ul>${CHEAT.dos.map(x=>`<li>${L(x)}</li>`).join('')}</ul></div><div class="dont"><h3>⛔ ${t('dd_dont')}</h3><ul>${CHEAT.donts.map(x=>`<li>${L(x)}</li>`).join('')}</ul></div></div>
+ <h3 class="h3">👔 ${t('dress_h')}</h3>
+ <div class="dress" style="margin-bottom:14px">${dr('formal',t('formal'),t('formalWho'))}${dr('casual',t('casual'),t('casualWho'))}</div>
+ <div class="note"><span aria-hidden="true">🌴</span><div><b>${t('local_h')}</b><ul style="margin:4px 0 0;padding-left:18px">${li(CHEAT.local)}</ul></div></div>`;
+}
+
+/* ---------- module 4 ---------- */
+function renderCheck(){
+ const c=checks();
+ $('#checkBody').innerHTML=`<h2 class="h2">${t('k_h')}</h2><p class="sub">${t('k_sub')}</p>
+ <div class="overall"><b>${t('overall')}: <span id="ovTxt">${readiness()}%</span></b><div class="meter"><i id="ovBar" style="width:${readiness()}%"></i></div><button type="button" class="btn" id="kReset">↺ ${t('reset')}</button></div>
+ <div class="phases">${CHECK.map(p=>{const done=p.i.filter((_,i)=>c[p.id+i]).length;return `<div class="card phase"><h3>${L(p.t)} <small>${done}/${p.i.length}</small></h3>${p.i.map((x,i)=>`<button type="button" class="chk" role="checkbox" aria-checked="${!!c[p.id+i]}" data-k="${p.id+i}"><span class="box" aria-hidden="true">${c[p.id+i]?'✓':''}</span><span>${L(x)}</span></button>`).join('')}</div>`}).join('')}</div>`;
+ $('#checkBody').querySelectorAll('.chk').forEach(b=>b.onclick=()=>{const c=checks();c[b.dataset.k]=!c[b.dataset.k];store.set('checks',c);renderCheck();renderPass();const nb=$(`[data-k="${b.dataset.k}"]`);if(nb)nb.focus({preventScroll:true})});
+ $('#kReset').onclick=()=>{store.set('checks',{});renderCheck();renderPass()};
+}
+
+/* ---------- tabs ---------- */
+const TABS=['company','qa','cheat','checklist'];
+function show(id,scroll){if(!TABS.includes(id))id='company';TABS.forEach(x=>{$('#m-'+x).hidden=x!==id;$('#t-'+x).setAttribute('aria-selected',x===id)});try{history.replaceState(null,'','#'+id)}catch(e){}if(id==='qa')fitCard();if(scroll){const sec=$('#m-'+id);const y=sec.getBoundingClientRect().top+scrollY-$('.top').offsetHeight-$('.tabs').offsetHeight+1;if(Math.abs(y-scrollY)>2)window.scrollTo({top:Math.max(0,y),behavior:'smooth'})}}
+TABS.forEach(x=>$('#t-'+x).onclick=()=>show(x,true));
+$('.tabs [role=tablist]').addEventListener('keydown',e=>{const i=TABS.findIndex(x=>$('#t-'+x).getAttribute('aria-selected')==='true');if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=TABS[(i+(e.key==='ArrowRight'?1:-1)+TABS.length)%TABS.length];show(n);$('#t-'+n).focus()}});
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go,true));
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+document.addEventListener('keydown',e=>{if($('#m-qa').hidden||!$('#setup').hidden||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1)});
+
+/* ---------- language ---------- */
+function applyLang(){
+ document.documentElement.lang=lang==='ms'?'ms':'en';
+ $('#lang-en').setAttribute('aria-pressed',lang==='en');$('#lang-ms').setAttribute('aria-pressed',lang==='ms');
+ document.querySelectorAll('[data-t]').forEach(el=>{const v=T[lang][el.dataset.t];if(typeof v==='string')el.textContent=v});
+ const fm=$('#fMode');fm.options[0].textContent=t('online');fm.options[1].textContent=t('inperson');
+ $('#fPreset').innerHTML=Object.keys(PRESETS).map(k=>`<option value="${k}">${PRESETS[k][lang]}</option>`).join('');$('#fPreset').value=S.preset;
+ renderAll();
+}
+function renderAll(){renderPass();renderCompany();renderQA();renderCheat();renderCheck();updateShare()}
+$('#lang-en').onclick=()=>{lang='en';store.set('lang',lang);applyLang()};
+$('#lang-ms').onclick=()=>{lang='ms';store.set('lang',lang);applyLang()};
+
+/* ---------- setup modal ---------- */
+let lastFocus=null;
+function openSetup(){lastFocus=document.activeElement;$('#fPreset').value=S.preset;$('#fRole').value=S.role;$('#fCompany').value=S.company;$('#fLoc').value=S.location;$('#fDate').value=S.date||'';$('#fMode').value=S.mode;$('#setup').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>$('#fRole').focus(),30)}
+function closeSetup(){$('#setup').hidden=true;document.body.style.overflow='';if(lastFocus)lastFocus.focus({preventScroll:true})}
+$('#openSetup').onclick=openSetup;$('#openSetup2').onclick=openSetup;$('#closeSetup').onclick=closeSetup;
+$('#setup').addEventListener('click',e=>{if(e.target.id==='setup')closeSetup()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#setup').hidden)closeSetup()});
+$('#fPreset').addEventListener('change',e=>{const k=e.target.value;const cur=$('#fRole').value.trim();const isPreset=!cur||Object.values(PRESETS).some(p=>p.en===cur||p.ms===cur);if(k!=='custom'&&isPreset)$('#fRole').value=PRESETS[k][lang]});
+$('#setupForm').addEventListener('submit',e=>{e.preventDefault();S={preset:$('#fPreset').value,role:$('#fRole').value.trim(),company:$('#fCompany').value.trim(),location:$('#fLoc').value.trim(),date:$('#fDate').value,mode:$('#fMode').value,demo:false};store.set('cfg',S);resetOrder(false);qz={i:-1,s:0,ans:null};closeSetup();renderAll();toast(t('saved'))});
+$('#loadDemo').onclick=()=>{S=Object.assign({},DEMO,{role:PRESETS.comms[lang]});store.set('cfg',null);try{localStorage.removeItem(NS+'cfg')}catch(e){}resetOrder(false);closeSetup();renderAll()};
+
+/* ---------- sharing ---------- */
+function shareUrl(){let base=location.href.split('#')[0].split('?')[0];if(!/^https?:/.test(base))return '';const p=new URLSearchParams({role:S.role,company:S.company,loc:S.location,set:S.preset,lang});if(S.date)p.set('date',S.date);if(S.mode)p.set('mode',S.mode);return base+'?'+p.toString()}
+function summary(){
+ const lines=[fillPlain(t('shareMsg')),''];
+ lines.push('📌 '+t('pr_q')+':');deck().slice(0,6).forEach((c,i)=>lines.push((i+1)+'. '+fillPlain(L(c.q))));
+ lines.push('','✅ '+t('dd_do')+': '+CHEAT.dos.slice(0,4).map(L).join(' · '));
+ lines.push('⛔ '+t('dd_dont')+': '+CHEAT.donts.slice(0,4).map(L).join(' · '));
+ lines.push('👔 '+t('dress_h')+': '+CHEAT.dress.formal.w.slice(0,3).map(L).join(' · '));
+ const u=shareUrl();if(u)lines.push('',u);return lines.join('\n');
+}
+function updateShare(){
+ const u=shareUrl(),msg=fillPlain(t('shareMsg'));
+ $('#shWa').href='https://wa.me/?text='+encodeURIComponent(msg+(u?' '+u:''));
+ $('#shTg').href='https://t.me/share/url?url='+encodeURIComponent(u||'https://agensi.io')+'&text='+encodeURIComponent(msg);
+ $('#shMail').href='mailto:?subject='+encodeURIComponent('Interview PrepPass: '+(S.role||''))+'&body='+encodeURIComponent(summary());
+ $('#shNative').hidden=!navigator.share;
+}
+async function copy(text){try{await navigator.clipboard.writeText(text);toast(t('copied'));return}catch(e){}try{const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,text.length);const ok=document.execCommand('copy');ta.remove();toast(ok?t('copied'):t('copyFail'))}catch(e){toast(t('copyFail'))}}
+$('#shCopy').onclick=()=>copy(shareUrl()||location.href);
+$('#shText').onclick=()=>copy(summary());
+$('#shNative').onclick=async()=>{try{await navigator.share({title:'Interview PrepPass',text:fillPlain(t('shareMsg')),url:shareUrl()||undefined})}catch(e){}};
+function buildPrint(){
+ const li=a=>a.map(x=>`<li>${L(x)}</li>`).join('');
+ const q=deck().slice(0,8).map((c,i)=>`<div class="qq"><b>${i+1}. ${fill(L(c.q))}</b><br>✅ ${fill(L(c.l))}</div>`).join('');
+ $('#printSheet').innerHTML=`<h1>${t('pr_title')}: ${esc(S.role)} · ${esc(S.company)}</h1><div>${esc(S.location)} · ${esc($('#pDate').textContent)} · ${S.mode==='inperson'?t('inperson'):t('online')}</div>
+ <h2>${t('pr_q')}</h2>${q}
+ <div class="cols"><div><h2>✓ ${t('dd_do')}</h2><ul>${li(CHEAT.dos)}</ul></div><div><h2>✕ ${t('dd_dont')}</h2><ul>${li(CHEAT.donts)}</ul></div></div>
+ <div class="cols"><div><h2>${S.mode==='inperson'?t('ip_h'):t('on_h')}</h2><ul>${li(S.mode==='inperson'?CHEAT.inperson:CHEAT.online)}</ul></div><div><h2>${t('dress_h')}</h2><b>${t('wear')}:</b><ul>${li(CHEAT.dress.formal.w.slice(0,4))}</ul><b>${t('avoid')}:</b><ul>${li(CHEAT.dress.formal.a.slice(0,4))}</ul></div></div>
+ <h2>STAR</h2><div>${t('star').map(([l,n,d])=>`<b>${l}</b> ${n}: ${d}`).join(' · ')}</div>
+ <div class="cols">${CHECK.map(p=>`<div><h2>☐ ${L(p.t)}</h2><ul>${li(p.i)}</ul></div>`).join('')}</div>`;
+}
+window.addEventListener('beforeprint',buildPrint);
+$('#shPrint').onclick=()=>{buildPrint();toast(t('printHint'));setTimeout(()=>{try{window.print()}catch(e){}},300)};
+
+/* ---------- boot ---------- */
+resetOrder(false);
+applyLang();
+show((location.hash||'').slice(1)||'company');
+}
+</script>
+<!--APP-END-->
+</body>
+</html>
