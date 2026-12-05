@@ -18,7 +18,7 @@ One self-contained HTML file (`index.html`): no installs and no external scripts
 
 ## Editing
 - Source of the suite layer: `src/suite.js` and `src/suite.css`.
-- `index.html` is built by merging them into `../interview-prep-app/index.html`. You can also edit `index.html` directly.
+- `index.html` is built by `src/build.py`, which merges them into `src/base.html` (the interview-prep module). Run `python3 career-suite/src/build.py`. You can also edit `index.html` directly.
 - Demo data is fictional ("Aina Binti Contoh", "Contoh Holdings Sdn Bhd").
 
 General guidance only, not legal advice. Law facts as of December 2026; check the linked sources before relying on them.

@@ -1,6 +1,8 @@
 import re,sys
-src=open('/home/user/repo/interview-prep-app/index.html').read()
-suite=open('/home/user/repo/career-suite/src/suite.js').read()
+import os
+HERE=os.path.dirname(os.path.abspath(__file__))
+src=open(os.path.join(HERE,'base.html')).read()
+suite=open(os.path.join(HERE,'suite.js')).read()
 def rep(old,new,count=1):
     global src
     n=src.count(old)
@@ -43,7 +45,7 @@ rep('''</main>
 rep('<p><b>Interview PrepPass</b> · <span data-t="foot1">Reusable template: works for any job role, any company, anywhere in Malaysia and Sarawak.</span></p>','<p><span data-t="foot1s">Unemployment Sucks · Career Suite: documents, job search, HR &amp; law, and interview prep for Malaysia and Sarawak.</span></p>')
 # CSS
 rep('.tabs{position:sticky;top:calc(56px + env(safe-area-inset-top,0px));','.tabs{position:sticky;top:var(--toph,104px);')
-css=open('/home/user/repo/career-suite/src/suite.css').read()
+css=open(os.path.join(HERE,'suite.css')).read()
 rep('#printSheet{display:none}','#printSheet{display:none}\n'+css)
 rep(' .top,.hero,.share,.tabs,main,footer,.modal,.toast{display:none!important}',' .top,.hero,.share,.tabs,main,footer,.modal,.toast,.sect,#s-interview{display:none!important}')
 # script
@@ -69,5 +71,5 @@ resetOrder(false);
 applyLang();
 route(location.hash);
 setTop();""")
-open('/home/user/repo/career-suite/index.html','w').write(src)
+open(os.path.join(HERE,'..','index.html'),'w').write(src)
 print(len(src))
