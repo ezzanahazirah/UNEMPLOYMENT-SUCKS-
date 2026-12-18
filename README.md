@@ -20,7 +20,7 @@ The skill gives general information, not legal advice.
 
 - **claude.ai or the Claude desktop app:**
   1. Turn on code execution, which skills need. On Free, Pro, Max and Ultra this is in **Settings > Capabilities**, where it's called **Code execution and file creation** or **Create and edit files**. On Team and Enterprise, an Owner turns it on for the organization.
-  2. Zip the skill folder from inside `skills/`, so the folder sits at the top of the ZIP: `zip -r sarawak-malaysia-career-agent.zip sarawak-malaysia-career-agent/`
+  2. Zip the skill folder from inside `skills/`, so the folder sits at the top of the ZIP: `zip -r sarawak-malaysia-career-agent.zip sarawak-malaysia-career-agent/`. On Windows, right-click the `sarawak-malaysia-career-agent` folder and choose **Send to > Compressed (zipped) folder**.
   3. Open [your skills](https://claude.ai/customize/skills/yours). In the desktop app, choose **Customize > Skills**, or **Plugins** if that's what your sidebar shows.
   4. Choose **Add**, then **Upload skill** (or **Upload plugin**), add the ZIP, and turn the skill on.
   5. Ask for a resume, CV, cover letter or HR question in a new chat. You can also type `/` and pick the skill by name.
